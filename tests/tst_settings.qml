@@ -49,7 +49,8 @@ TestCase {
             { tag: "accent as number", key: "theme.accent", bad: 123456 },
             { tag: "radius too big", key: "theme.radius", bad: 40 },
             { tag: "no border", key: "theme.border", bad: 0 },
-            { tag: "shadow negative", key: "theme.shadow", bad: -1 }
+            { tag: "shadow negative", key: "theme.shadow", bad: -1 },
+            { tag: "monitors not a list", key: "display.monitors", bad: {} }
         ];
     }
     function test_bad_values(d) {

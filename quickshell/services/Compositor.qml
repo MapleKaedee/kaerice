@@ -35,6 +35,13 @@ Singleton {
     readonly property string cursorCommand: hyprland ? `hyprctl setcursor "$1" "$2"`
         : mango ? "mmsg dispatch reload_config" : ""
 
+    // Settings > Display writes the saved monitors here at Keep; mango/config.conf and hypr/conf/outputs.lua read it
+    readonly property string monitorRulesPath: hyprland || mango
+        ? (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/kaerice/monitors." + (hyprland ? "lua" : "conf") : ""
+    function monitorRules(entries) {
+        return hyprland ? State.hyprlandMonitorRules(entries) : mango ? State.mangoMonitorRules(entries) : "";
+    }
+
     readonly property var bindsCommand: hyprland ? ["hyprctl", "binds", "-j"]
         : mango ? ["sh", "-c", 'cat "${XDG_CONFIG_HOME:-$HOME/.config}"/mango/conf/binds*.conf'] : ["true"]
     readonly property string bindsSource: hyprland ? "hypr/conf/binds*.lua" : mango ? "mango/conf/binds*.conf" : ""

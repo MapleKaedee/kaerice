@@ -1,5 +1,6 @@
 .pragma library
 .import "BarLayout.js" as BarLayout
+.import "DisplayState.js" as Display
 
 // Every setting: its default, and a check returning true for usable values. Pure, so tests/tst_settings.qml can
 // check it. settings.json is one flat object that holds only values differing from the default.
@@ -31,7 +32,8 @@ const schema = {
     "idle.suspend": { def: 1800, ok: idle },                     // on battery only
     "power.hold": { def: 1000, ok: int(0, 5000) },               // ms to hold an action in the power menu, 0 = no hold
     "notifications.timeout": { def: 5000, ok: int(1000, 30000) }, // ms a popup stays
-    "notifications.position": { def: "top-right", ok: oneOf(positions) }
+    "notifications.position": { def: "top-right", ok: oneOf(positions) },
+    "display.monitors": { def: [], ok: Display.valid }                // written at Keep; the compositor reads its rules file
 };
 
 function defaults() {

@@ -13,7 +13,7 @@ XDG autostart drop-in of both session targets into `~/.config`; existing files m
 once; run it again after a `git pull` for the daemon.
 
 Needs: `mangowm` or `hyprland`, `quickshell`, `ttf-jetbrains-mono-nerd`, `cava`, `cliphist`, `accountsservice`, `zenity`, `curl`,
-`wl-clipboard`, `grim`, `slurp`, `jq`, `libarchive`, `xdg-utils`, iwd + systemd-networkd. Optional: `xorg-xsetroot`.
+`wl-clipboard`, `grim`, `slurp`, `jq`, `libarchive`, `xdg-utils`, `wlr-randr`, iwd + systemd-networkd. Optional: `xorg-xsetroot`.
 
 `nix` builds the daemon `kaericed` (`core/`, see [env.md](env.md)). Without it, network, Wi-Fi, brightness, system usage and
 the cursor show `N/A`, `--` or `Unavailable`; the rest works.

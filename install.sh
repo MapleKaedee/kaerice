@@ -26,6 +26,7 @@ link hypr "$cfg/hypr"
 link mango "$cfg/mango"
 link quickshell "$cfg/quickshell/kaerice"
 mkdir -p "$repo/settings" # not in git
+touch "$repo/settings/monitors.conf" # Mango logs an ERROR for a missing source= file
 link settings "$cfg/kaerice" # the directory: an atomic write could replace a linked file
 link systemd/kaericed.service "$cfg/systemd/user/kaericed.service"
 link systemd/autostart.conf "$cfg/systemd/user/mango-session.target.d/autostart.conf"
