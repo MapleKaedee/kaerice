@@ -101,6 +101,14 @@ Overlay {
                     }
                     StatBar { width: parent.width; label: "Disk"; glyph: 0xf0a0; value: SysStats.disk }
                 }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        Ui.dashboard = false;
+                        Ui.taskManager = true;
+                    }
+                }
             }
 
             // calendar

@@ -27,6 +27,7 @@ Restart the shell: `pkill -9 -x "qs|quickshell"; env MALLOC_CONF=narenas:1 qs -c
 | `SUPER+/` | Keybind cheat sheet |
 | `SUPER+Space` | Launcher |
 | `SUPER+D` | Dashboard |
+| `CTRL+SHIFT+Escape` | Task manager: processes and performance |
 | `SUPER+,` | Settings |
 | `SUPER+A` | Control center: sliders, volume mixer, Wi-Fi, Bluetooth, devices, quick toggles |
 | `SUPER+V` | Clipboard history |

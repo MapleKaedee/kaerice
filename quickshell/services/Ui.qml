@@ -18,4 +18,5 @@ Singleton {
     property bool settings: false
     property bool clipboard: false
     property bool wallpaperPicker: false
+    property bool taskManager: false
 }

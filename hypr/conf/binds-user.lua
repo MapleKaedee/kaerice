@@ -20,6 +20,7 @@ hl.bind("SUPER + V", hl.dsp.exec_cmd("qs -c kaerice ipc call clipboard toggle"),
 hl.bind("SUPER + semicolon", hl.dsp.exec_cmd("qs -c kaerice ipc call emoji toggle"), { description = "Shell: emoji picker" })
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("qs -c kaerice ipc call note toggle"), { description = "Shell: temp note" })
 hl.bind("SUPER + D", hl.dsp.exec_cmd("qs -c kaerice ipc call dashboard toggle"), { description = "Shell: dashboard" })
+hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("qs -c kaerice ipc call taskManager toggle"), { description = "Shell: task manager" })
 hl.bind("SUPER + A", hl.dsp.exec_cmd("qs -c kaerice ipc call controlCenter toggle"), { description = "Shell: control center" })
 hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("qs -c kaerice ipc call lock lock"), { description = "Shell: lock screen" })
 -- Alt+Tab switcher: global shortcuts (ordered, no process per press); releasing Alt switches

@@ -13,6 +13,7 @@ import qs.components.notifications
 import qs.components.osd
 import qs.components.overlays
 import qs.components.settings
+import qs.components.taskmanager
 import qs.components.wallpaper
 import qs.ipc
 import qs.services
@@ -46,6 +47,7 @@ ShellRoot {
     LazyLoader { active: Switcher.open; WindowSwitcher {} }
     LazyLoader { active: Ui.wallpaperPicker; WallpaperPicker {} }
     LazyLoader { active: Polkit.agent.isActive; PolkitDialog {} }
+    LazyLoader { active: Ui.taskManager; TaskManagerWindow {} }
 
     Calendar {}
     WifiMenu {}

@@ -85,6 +85,11 @@ Scope {
     }
 
     IpcHandler {
+        target: "taskManager"
+        function toggle(): void { Ui.taskManager = !Ui.taskManager; }
+    }
+
+    IpcHandler {
         target: "calendar"
         function toggle(): void { Ui.calendar = !Ui.calendar; }
     }

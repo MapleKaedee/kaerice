@@ -3,6 +3,8 @@ mod cursor;
 mod follow;
 mod install;
 mod network;
+mod perf;
+mod procs;
 mod server;
 mod session;
 mod sleep;
@@ -60,6 +62,9 @@ async fn run() -> Result<(), Box<dyn Error>> {
                 }
                 Some(("sleep", what)) => sleep.call(what).map(Value::from),
                 Some(("stats", "read")) => stats::read(),
+                Some(("proc", "list")) => procs::list().await,
+                Some(("proc", "signal")) => procs::signal(&call.args),
+                Some(("perf", "read")) => perf::read().await,
                 Some(("cursor", "read")) => cursor::read().await,
                 Some(("cursor", "set")) => cursor::set(call.args).await,
                 Some(("session", "check")) => session::check().await,

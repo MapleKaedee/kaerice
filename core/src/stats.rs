@@ -17,9 +17,9 @@ struct Stats {
 
 /// Ticks since boot.
 #[derive(Debug, PartialEq, Serialize)]
-struct Cpu {
-    idle: u64,
-    total: u64,
+pub(crate) struct Cpu {
+    pub(crate) idle: u64,
+    pub(crate) total: u64,
 }
 
 /// Bytes.
@@ -31,7 +31,7 @@ struct Mem {
 
 /// Bytes. used + available is less than total: some blocks are kept for root.
 #[derive(Serialize)]
-struct Disk {
+pub(crate) struct Disk {
     total: u64,
     used: u64,
     available: u64,
@@ -53,9 +53,13 @@ fn stats() -> Option<Stats> {
     })
 }
 
-fn cpu(stat: &str) -> Option<Cpu> {
-    let all = stat.lines().next()?.strip_prefix("cpu ")?;
-    let ticks: Vec<u64> = all
+pub(crate) fn cpu(stat: &str) -> Option<Cpu> {
+    ticks(stat.lines().next()?.strip_prefix("cpu ")?)
+}
+
+/// The numbers of a "cpu" line of /proc/stat, after its name.
+pub(crate) fn ticks(numbers: &str) -> Option<Cpu> {
+    let ticks: Vec<u64> = numbers
         .split_whitespace()
         .map(|n| n.parse().ok())
         .collect::<Option<_>>()?;
@@ -78,7 +82,7 @@ fn mem(meminfo: &str) -> Option<Mem> {
     })
 }
 
-fn disk() -> Option<Disk> {
+pub(crate) fn disk() -> Option<Disk> {
     let root = statvfs("/").ok()?;
     Some(Disk {
         total: root.f_blocks * root.f_frsize,
