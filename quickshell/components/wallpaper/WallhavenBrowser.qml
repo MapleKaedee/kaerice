@@ -44,6 +44,7 @@ Item {
         line: input.activeFocus ? Theme.accent : Theme.line
         TextInput {
             id: input
+            font.family: Theme.font
             anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
             verticalAlignment: TextInput.AlignVCenter
             clip: true
@@ -51,10 +52,10 @@ Item {
             selectionColor: Theme.accent
             selectedTextColor: Theme.accentText
             color: Theme.text
-            font.pixelSize: 16; font.bold: true
+            font.pixelSize: 16; font.weight: Font.Medium
             onTextEdited: field.edited()
             onAccepted: field.accepted()
-            Text {
+            Label {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !input.text
                 text: field.placeholder
@@ -122,10 +123,10 @@ Item {
                     onClicked: Wallhaven.removeKey()
                 }
             }
-            Text {
+            Label {
                 text: Wallhaven.keyError || "From wallhaven.cc/settings/account. Adds Sketchy and NSFW. It stays on this computer."
                 color: Wallhaven.keyError ? Theme.highlight : Theme.muted
-                font.pixelSize: 13; font.bold: true
+                font.pixelSize: 13; font.weight: Font.Medium
             }
         }
 
@@ -244,13 +245,13 @@ Item {
         }
     }
 
-    Text {
+    Label {
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         elide: Text.ElideRight
         readonly property var item: grid.currentItem
         text: Wallhaven.error || (Wallhaven.loading ? "Loading…" : !item ? "No results"
             : [(item.index + 1) + " of " + Wallhaven.total, item.resolution, (item.size / 1048576).toFixed(1) + " MB", item.category, item.purity].join("  ·  "))
         color: Wallhaven.error ? Theme.highlight : Theme.muted
-        font.pixelSize: 13; font.bold: true
+        font.pixelSize: 13; font.weight: Font.Medium
     }
 }

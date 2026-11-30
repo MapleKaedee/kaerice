@@ -92,19 +92,19 @@ Item {
                         anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
                         width: parent.width - spark.width - 30
                         spacing: 2
-                        Text {
+                        Label {
                             width: parent.width
                             elide: Text.ElideRight
                             text: entry.modelData.title
                             color: entry.ink
-                            font.pixelSize: 14; font.bold: true
+                            font.pixelSize: 14; font.weight: Font.Medium
                         }
-                        Text {
+                        Label {
                             width: parent.width
                             elide: Text.ElideRight
                             text: entry.modelData.value
                             color: entry.chosen ? Theme.accentText : Theme.muted
-                            font.pixelSize: 12; font.bold: true
+                            font.pixelSize: 12; font.weight: Font.Medium
                         }
                     }
                     Sparkline {
@@ -133,19 +133,19 @@ Item {
 
             Row {
                 width: parent.width
-                Text {
+                Label {
                     width: parent.width - big.width
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: (root.shown?.title ?? "") + (root.shown?.sub ? "  ·  " + root.shown.sub : "")
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     id: big
                     text: root.shown?.value ?? ""
                     color: Theme.highlight
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                 }
             }
 
@@ -159,11 +159,11 @@ Item {
                     values: root.shown?.history ?? []
                     max: root.shown?.max ?? 1
                 }
-                Text {
+                Label {
                     anchors { left: parent.left; bottom: parent.bottom; margins: 6 }
                     text: "2 minutes"
                     color: Theme.muted
-                    font.pixelSize: 11; font.bold: true
+                    font.pixelSize: 11; font.weight: Font.Medium
                 }
             }
 
@@ -172,12 +172,12 @@ Item {
                 columnSpacing: 24; rowSpacing: 6
                 Repeater {
                     model: (root.shown?.rows ?? []).length * 2
-                    Text {
+                    Label {
                         required property int index
                         readonly property var pair: root.shown.rows[Math.floor(index / 2)]
                         text: pair ? pair[index % 2] : ""
                         color: index % 2 ? Theme.text : Theme.muted
-                        font.pixelSize: 14; font.bold: true
+                        font.pixelSize: 14; font.weight: Font.Medium
                     }
                 }
             }
@@ -194,10 +194,10 @@ Item {
                         required property int index
                         width: (parent.width - 3 * 12) / 4
                         spacing: 2
-                        Text {
+                        Label {
                             text: "Core " + parent.index + "  " + State.percent(root.perf?.cpu?.cores?.[parent.index] ?? null)
                             color: Theme.muted
-                            font.pixelSize: 11; font.bold: true
+                            font.pixelSize: 11; font.weight: Font.Medium
                         }
                         Sparkline {
                             width: parent.width; height: 28

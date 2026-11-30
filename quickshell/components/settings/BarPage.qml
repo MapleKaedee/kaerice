@@ -88,12 +88,12 @@ Column {
                 required property string modelData
                 width: root.width
                 spacing: 12
-                Text {
+                Label {
                     width: 64; height: 38
                     verticalAlignment: Text.AlignVCenter
                     text: group.modelData.charAt(0).toUpperCase() + group.modelData.slice(1)
                     color: Theme.muted
-                    font.pixelSize: 13; font.bold: true
+                    font.pixelSize: 13; font.weight: Font.Medium
                 }
                 Flow {
                     width: parent.width - 64 - parent.spacing

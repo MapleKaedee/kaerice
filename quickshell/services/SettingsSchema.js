@@ -16,10 +16,10 @@ const positions = ["top-left", "top-center", "top-right", "bottom-left", "bottom
 
 const schema = {
     "theme.dark": { def: false, ok: bool },                      // the shell only; apps: AppTheme
-    "theme.accent": { def: "#e8335a", ok: color },
-    "theme.radius": { def: 8, ok: int(0, 16) },                  // px
-    "theme.border": { def: 3, ok: int(1, 5) },                   // px
-    "theme.shadow": { def: 4, ok: int(0, 8) },                   // px
+    "theme.accent": { def: "#ffbde9", ok: color },
+    "theme.radius": { def: 14, ok: int(0, 16) },                 // px
+    "theme.border": { def: 2, ok: int(1, 5) },                   // px
+    "theme.shadow": { def: 0, ok: int(0, 8) },                   // px
     "bar.position": { def: "top", ok: oneOf(["top", "bottom"]) },
     "bar.size": { def: 38, ok: int(28, 48) },                    // px, height of a card
     "bar.monitor": { def: "all", ok: v => typeof v === "string" && /^[\w.-]{1,32}$/.test(v) }, // "all" or a name, e.g. DP-1

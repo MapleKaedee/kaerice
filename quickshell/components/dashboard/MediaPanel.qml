@@ -34,7 +34,7 @@ Card {
                 fillMode: Image.PreserveAspectCrop
                 sourceSize: Qt.size(208, 208)
             }
-            Text {
+            Label {
                 anchors.centerIn: parent
                 visible: art.status !== Image.Ready
                 text: String.fromCodePoint(0xf001) // music
@@ -48,20 +48,20 @@ Card {
             width: parent.width - parent.height - parent.spacing
             spacing: 6
 
-            Text {
+            Label {
                 width: parent.width
                 elide: Text.ElideRight
                 text: Media.active ? Media.title : "Nothing playing"
                 color: Theme.text
-                font.pixelSize: 16; font.bold: true
+                font.pixelSize: 16; font.weight: Font.Medium
             }
-            Text {
+            Label {
                 width: parent.width
                 elide: Text.ElideRight
                 visible: Media.active
                 text: Media.artist
                 color: Theme.muted
-                font.pixelSize: 13; font.bold: true
+                font.pixelSize: 13; font.weight: Font.Medium
             }
 
             Row {
@@ -109,12 +109,12 @@ Card {
                         color: Theme.accent
                     }
                 }
-                Text {
+                Label {
                     width: 84
                     horizontalAlignment: Text.AlignRight
                     text: root.time(root.player?.position ?? 0) + " / " + root.time(root.player?.length ?? 0)
                     color: Theme.muted
-                    font.pixelSize: 12; font.bold: true
+                    font.pixelSize: 12; font.weight: Font.Medium
                 }
             }
         }

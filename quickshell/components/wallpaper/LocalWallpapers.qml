@@ -1,5 +1,6 @@
 import QtQuick
 import qs.config
+import qs.components.base
 import qs.services
 
 // Wallpaper tab of the picker: images on this computer. Arrows or hover choose, Enter or a click applies,
@@ -76,12 +77,12 @@ FocusScope {
         }
     }
 
-    Text {
+    Label {
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         elide: Text.ElideMiddle
         text: root.armed ? "Press Del or the button again to move it to the Trash"
             : Wallpaper.error || (Wallpaper.images.length === 0 ? "No images in Assets/wallpapers/ or ~/Pictures/Wallpapers" : Wallpaper.base(grid.selectedPath))
         color: Theme.muted
-        font.pixelSize: 13; font.bold: true
+        font.pixelSize: 13; font.weight: Font.Medium
     }
 }

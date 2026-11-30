@@ -93,10 +93,11 @@ Item {
         width: 300; height: 38; offset: Theme.depth(3)
         TextInput {
             id: search
+            font.family: Theme.font
             anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.text
-            font.pixelSize: 14; font.bold: true
+            font.pixelSize: 14; font.weight: Font.Medium
             clip: true
             Keys.onUpPressed: root.move(-1)
             Keys.onDownPressed: root.move(1)
@@ -113,7 +114,7 @@ Item {
                 if (event.modifiers & Qt.ShiftModifier) root.openMenu(p, Qt.point(root.width / 2 - 140, root.height / 2 - 60), true);
                 else TaskManager.signal(p.pid, p.start, false);
             }
-            Text {
+            Label {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !search.text
                 text: "Search processes…"
@@ -137,13 +138,13 @@ Item {
                 Item {
                     required property var modelData
                     width: modelData.width; height: header.height
-                    Text {
+                    Label {
                         anchors { fill: parent; rightMargin: 8 }
                         verticalAlignment: Text.AlignVCenter
                         horizontalAlignment: parent.modelData.key === "name" ? Text.AlignLeft : Text.AlignRight
                         text: parent.modelData.label + (root.sortKey === parent.modelData.key ? (root.sortDesc ? " ▼" : " ▲") : "")
                         color: root.sortKey === parent.modelData.key ? Theme.highlight : Theme.text
-                        font.pixelSize: 13; font.bold: true
+                        font.pixelSize: 13; font.weight: Font.Medium
                     }
                     MouseArea { anchors.fill: parent; onClicked: root.sortBy(parent.modelData.key) }
                 }
@@ -176,7 +177,7 @@ Item {
                 Row {
                     x: 12 - Theme.border
                     height: parent.height
-                    Text {
+                    Label {
                         width: root.nameWidth; height: parent.height
                         rightPadding: 8
                         verticalAlignment: Text.AlignVCenter
@@ -184,11 +185,11 @@ Item {
                         textFormat: Text.PlainText
                         text: row.p?.name ?? ""
                         color: row.ink
-                        font.pixelSize: 13; font.bold: true
+                        font.pixelSize: 13; font.weight: Font.Medium
                     }
                     Repeater {
                         model: root.columns
-                        Text {
+                        Label {
                             required property var modelData
                             width: modelData.width; height: row.height
                             rightPadding: 8
@@ -223,18 +224,18 @@ Item {
         id: footer
         anchors { left: parent.left; bottom: parent.bottom }
         spacing: 16
-        Text {
+        Label {
             readonly property var perf: TaskManager.perf
             text: root.rows.length + " processes · CPU " + State.percent(perf?.cpu?.usage ?? null)
                 + " · RAM " + (perf?.mem?.total ? State.bytes(perf.mem.total - perf.mem.available) + " / " + State.bytes(perf.mem.total) : "—")
             color: Theme.muted
-            font.pixelSize: 13; font.bold: true
+            font.pixelSize: 13; font.weight: Font.Medium
         }
-        Text {
+        Label {
             visible: TaskManager.error !== ""
             text: root.messages[TaskManager.error] ?? root.messages.Failed
             color: Theme.highlight
-            font.pixelSize: 13; font.bold: true
+            font.pixelSize: 13; font.weight: Font.Medium
         }
     }
 
@@ -254,11 +255,11 @@ Item {
         width: parent.width; height: 32
         radius: Math.max(0, Theme.radius - Theme.border)
         color: hot ? Theme.accent : hover.containsMouse ? Theme.hover : "transparent"
-        Text {
+        Label {
             anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
             text: entry.label
             color: entry.hot ? Theme.accentText : Theme.text
-            font.pixelSize: 13; font.bold: true
+            font.pixelSize: 13; font.weight: Font.Medium
         }
         MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; onClicked: entry.picked() }
     }
@@ -276,16 +277,16 @@ Item {
             width: parent.width - 2 * x
             spacing: 2
 
-            Text {
+            Label {
                 width: parent.width
                 leftPadding: 10; topPadding: 4; bottomPadding: 4
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
                 text: root.confirming ? "Force quit " + (root.target?.name ?? "") + "?" : (root.target?.name ?? "")
                 color: Theme.text
-                font.pixelSize: 13; font.bold: true
+                font.pixelSize: 13; font.weight: Font.Medium
             }
-            Text {
+            Label {
                 visible: root.confirming
                 leftPadding: 10; bottomPadding: 4
                 text: "Unsaved work will be lost."

@@ -11,22 +11,22 @@ Column {
 
     Row {
         spacing: 18
-        Text {
+        Label {
             text: String.fromCodePoint(SystemInfo.logo)
             color: Theme.highlight
             font.family: Theme.iconFont; font.pixelSize: 64
         }
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            Text {
+            Label {
                 text: SystemInfo.distro
                 color: Theme.text
-                font.pixelSize: 20; font.bold: true
+                font.pixelSize: 20; font.weight: Font.Medium
             }
-            Text {
+            Label {
                 text: SysStats.host
                 color: Theme.muted
-                font.pixelSize: 13; font.bold: true
+                font.pixelSize: 13; font.weight: Font.Medium
             }
         }
     }
@@ -35,32 +35,32 @@ Column {
         model: [["Kernel", "kernel"], [Compositor.label || "Compositor", "compositor"], ["Quickshell", "quickshell"], ["kaerice", "kaerice"]]
         Row {
             required property var modelData
-            Text {
+            Label {
                 width: 130
                 text: parent.modelData[0]
                 color: Theme.muted
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
             }
-            Text {
+            Label {
                 text: SystemInfo.versions[parent.modelData[1]] || "--"
                 color: Theme.text
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
             }
         }
     }
 
     Item { width: 1; height: 4 }
-    Text {
+    Label {
         text: "Settings file"
         color: Theme.text
-        font.pixelSize: 15; font.bold: true
+        font.pixelSize: 15; font.weight: Font.Medium
     }
-    Text {
+    Label {
         width: parent.width
         wrapMode: Text.Wrap
         text: Settings.path.replace(Quickshell.env("HOME"), "~") + (Settings.changed ? "" : "  (all defaults)")
         color: Theme.muted
-        font.pixelSize: 13; font.bold: true
+        font.pixelSize: 13; font.weight: Font.Medium
     }
     TextButton { // rotate-left
         glyph: 0xf0e2

@@ -28,17 +28,17 @@ Item {
             fill: Theme.accent
             Column {
                 anchors.centerIn: parent
-                Text {
+                Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "HH:mm")
                     color: Theme.accentText
-                    font.pixelSize: 72; font.bold: true
+                    font.pixelSize: 72; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "dddd, d MMMM yyyy")
                     color: Theme.accentText
-                    font.pixelSize: 16; font.bold: true
+                    font.pixelSize: 16; font.weight: Font.Medium
                 }
             }
         }
@@ -49,7 +49,7 @@ Item {
             Row {
                 anchors { fill: parent; leftMargin: 18; rightMargin: 18 }
                 spacing: 14
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: String.fromCodePoint(0xf023) // Nerd Font lock
                     color: Theme.text
@@ -57,6 +57,7 @@ Item {
                 }
                 TextInput {
                     id: input
+                    font.family: Theme.font
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 40
                     echoMode: TextInput.Password
@@ -64,12 +65,12 @@ Item {
                     enabled: !Lock.busy
                     focus: true
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                     Component.onCompleted: forceActiveFocus()
                     onAccepted: { Lock.unlock(text); text = ""; }
                     Keys.onEscapePressed: text = ""
 
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: input.text === ""
                         text: Lock.busy ? "Checking..." : "Password"
@@ -86,7 +87,7 @@ Item {
             width: Math.min(errText.implicitWidth + 32, 380) + offset
             height: errText.height + 20 + offset
             fill: Theme.accent
-            Text {
+            Label {
                 id: errText
                 anchors.centerIn: parent
                 width: Math.min(implicitWidth, 380 - 32)
@@ -94,7 +95,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: Lock.error
                 color: Theme.accentText
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
             }
         }
     }

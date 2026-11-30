@@ -22,17 +22,17 @@ Card {
         id: row
         anchors.centerIn: parent
         spacing: 8
-        Text {
+        Label {
             anchors.verticalCenter: parent.verticalCenter
             text: String.fromCodePoint(root.glyph)
             color: root.hot ? Theme.accentText : Theme.text
             font.family: Theme.iconFont; font.pixelSize: 15
         }
-        Text {
+        Label {
             anchors.verticalCenter: parent.verticalCenter
             text: root.label
             color: root.hot ? Theme.accentText : Theme.text
-            font.pixelSize: 13; font.bold: true
+            font.pixelSize: 13; font.weight: Font.Medium
         }
     }
     MouseArea { anchors.fill: parent; onClicked: root.clicked() }

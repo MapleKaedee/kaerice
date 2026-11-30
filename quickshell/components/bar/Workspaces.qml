@@ -17,7 +17,7 @@ Row {
             required property Windowset modelData
             width: Theme.bar(40); height: Theme.bar(38); offset: Theme.bar(Theme.shadow)
             fill: modelData.active ? Theme.accent : Theme.face
-            Text { anchors.centerIn: parent; text: modelData.name; color: modelData.active ? Theme.accentText : Theme.text; font.pixelSize: Theme.bar(12); font.bold: true }
+            Label { anchors.centerIn: parent; text: modelData.name; color: modelData.active ? Theme.accentText : Theme.text; font.pixelSize: Theme.bar(12); font.weight: Font.Medium }
             MouseArea { anchors.fill: parent; onClicked: modelData.activate() }
         }
     }

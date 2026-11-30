@@ -34,7 +34,7 @@ PanelWindow {
             anchors { fill: parent; leftMargin: 16; rightMargin: 16 }
             spacing: 14
 
-            Text {
+            Label {
                 id: icon
                 anchors.verticalCenter: parent.verticalCenter
                 width: 24
@@ -67,14 +67,14 @@ PanelWindow {
                 }
             }
 
-            Text {
+            Label {
                 id: value
                 anchors.verticalCenter: parent.verticalCenter
                 width: 52 // fixed so the bar doesn't jump as digits change
                 horizontalAlignment: Text.AlignRight
                 text: root.unknown ? "N/A" : root.muted ? "MUTE" : root.percent + "%"
                 color: Theme.text
-                font.pixelSize: 15; font.bold: true
+                font.pixelSize: 15; font.weight: Font.Medium
             }
         }
     }

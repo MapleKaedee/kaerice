@@ -34,9 +34,8 @@ Item {
         }
     }
 
-    component Label: Text {
-        color: Theme.text
-        font.pixelSize: 15; font.bold: true
+    component FieldLabel: Label {
+        font.pixelSize: 15; font.weight: Font.Medium
     }
 
     Column {
@@ -50,28 +49,29 @@ Item {
             Column {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
-                Text {
+                Label {
                     text: Account.name
                     color: Theme.text
-                    font.pixelSize: 20; font.bold: true
+                    font.pixelSize: 20; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     text: Account.user + "@" + SysStats.host
                     color: Theme.muted
-                    font.pixelSize: 13; font.bold: true
+                    font.pixelSize: 13; font.weight: Font.Medium
                 }
                 TextButton { glyph: 0xf03e; label: "Change avatar"; onClicked: Account.pickAvatar() } // image
             }
         }
 
         Item { width: 1; height: 4 }
-        Label { text: "Name" }
+        FieldLabel { text: "Name" }
         Row {
             spacing: 12
             Card {
                 width: 320; height: 38; offset: Theme.depth(3)
                 TextInput {
                     id: name
+                    font.family: Theme.font
                     anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                     verticalAlignment: TextInput.AlignVCenter
                     clip: true
@@ -81,14 +81,14 @@ Item {
                     selectionColor: Theme.accent
                     selectedTextColor: Theme.accentText
                     color: Theme.text
-                    font.pixelSize: 15; font.bold: true
+                    font.pixelSize: 15; font.weight: Font.Medium
                     Component.onCompleted: text = Account.realName
                     onAccepted: Account.setName(text)
                     Connections {
                         target: Account
                         function onRealNameChanged() { name.text = Account.realName; }
                     }
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: !name.text
                         text: Account.user
@@ -105,12 +105,12 @@ Item {
         }
 
         Item { width: 1; height: 4 }
-        Label { text: "Password" }
+        FieldLabel { text: "Password" }
         TextButton { glyph: 0xf084; label: "Change password"; onClicked: Account.changePassword() } // key
-        Text {
+        Label {
             text: "Opens passwd in a terminal. Kaerice never sees the password."
             color: Theme.muted
-            font.pixelSize: 12; font.bold: true
+            font.pixelSize: 12; font.weight: Font.Medium
         }
 
         Card {
@@ -118,14 +118,14 @@ Item {
             width: parent.width; height: err.implicitHeight + 20 + offset
             offset: Theme.depth(3)
             fill: Theme.accent
-            Text {
+            Label {
                 id: err
                 x: 12; y: 10
                 width: parent.width - 24
                 wrapMode: Text.Wrap
                 text: Account.error
                 color: Theme.accentText
-                font.pixelSize: 13; font.bold: true
+                font.pixelSize: 13; font.weight: Font.Medium
             }
         }
     }

@@ -135,13 +135,13 @@ Column {
     }
     FileView { id: rules; path: Compositor.monitorRulesPath; blockWrites: true; preload: false; printErrors: false }
 
-    Text {
+    Label {
         visible: root.missing
         width: parent.width
         wrapMode: Text.Wrap
         text: "Install wlr-randr to change displays."
         color: Theme.text
-        font.pixelSize: 15; font.bold: true
+        font.pixelSize: 15; font.weight: Font.Medium
     }
     Card {
         visible: root.confirming
@@ -153,15 +153,15 @@ Column {
             x: 16; y: 16
             width: parent.width - 32
             spacing: 10
-            Text {
+            Label {
                 text: "Keep these display settings?"
                 color: Theme.text
-                font.pixelSize: 15; font.bold: true
+                font.pixelSize: 15; font.weight: Font.Medium
             }
-            Text {
+            Label {
                 text: "Reverting in " + root.secondsLeft + " s"
                 color: Theme.muted
-                font.pixelSize: 12; font.bold: true
+                font.pixelSize: 12; font.weight: Font.Medium
             }
             Row {
                 spacing: 10
@@ -185,12 +185,12 @@ Column {
             spacing: 14
             enabled: !root.confirming
 
-            Text {
+            Label {
                 width: parent.width
                 wrapMode: Text.Wrap
                 text: [block.modelData, [block.m.make, block.m.model].filter(s => s).join(" ")].filter(s => s).join(" · ")
                 color: Theme.text
-                font.pixelSize: 17; font.bold: true
+                font.pixelSize: 17; font.weight: Font.Medium
             }
             SettingRow {
                 label: "Resolution"
@@ -250,13 +250,13 @@ Column {
         }
     }
 
-    Text {
+    Label {
         visible: root.error !== ""
         width: parent.width
         wrapMode: Text.Wrap
         text: root.error
         color: Theme.highlight
-        font.pixelSize: 13; font.bold: true
+        font.pixelSize: 13; font.weight: Font.Medium
     }
     TextButton {
         visible: !root.missing

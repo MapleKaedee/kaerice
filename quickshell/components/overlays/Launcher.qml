@@ -62,10 +62,11 @@ Overlay {
 
                 TextInput {
                     id: search
+                    font.family: Theme.font
                     anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
                     verticalAlignment: TextInput.AlignVCenter
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                     onTextChanged: { root.query = text; list.currentIndex = 0; }
                     Keys.onEscapePressed: root.dismissed()
                     Keys.onUpPressed: list.decrementCurrentIndex()
@@ -73,7 +74,7 @@ Overlay {
                     Keys.onReturnPressed: root.launch(root.results[list.currentIndex])
                     Keys.onEnterPressed: root.launch(root.results[list.currentIndex])
 
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: !search.text
                         text: "Search apps…"
@@ -113,11 +114,11 @@ Overlay {
                             implicitSize: 26
                             source: Quickshell.iconPath(row.modelData.icon, true) || Quickshell.iconPath("application-x-executable")
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: row.modelData.name
                             color: row.current ? Theme.accentText : Theme.text
-                            font.pixelSize: 15; font.bold: true
+                            font.pixelSize: 15; font.weight: Font.Medium
                         }
                     }
 

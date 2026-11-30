@@ -44,11 +44,11 @@ FloatingWindow {
         PerformanceView { anchors.fill: parent; visible: root.tab === 1 }
     }
 
-    Text {
+    Label {
         anchors.centerIn: parent
         visible: TaskManager.unavailable
         text: "kaericed is not running"
         color: Theme.muted
-        font.pixelSize: 16; font.bold: true
+        font.pixelSize: 16; font.weight: Font.Medium
     }
 }

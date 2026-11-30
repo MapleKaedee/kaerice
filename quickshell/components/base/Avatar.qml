@@ -25,11 +25,11 @@ ClippingRectangle {
         sourceSize: Qt.size(root.width * 2, root.height * 2)
         onStatusChanged: if (status === Image.Error) root.faceIndex++
     }
-    Text {
+    Label {
         anchors.centerIn: parent
         visible: face.status !== Image.Ready
         text: root.user.charAt(0).toUpperCase()
         color: Theme.accentText
-        font.pixelSize: root.height * 0.45; font.bold: true
+        font.pixelSize: root.height * 0.45; font.weight: Font.Medium
     }
 }

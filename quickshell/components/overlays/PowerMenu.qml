@@ -102,18 +102,18 @@ Overlay {
                         anchors.centerIn: parent
                         spacing: 12
 
-                        Text {
+                        Label {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: String.fromCodePoint(btn.modelData.icon)
                             color: btn.selected ? Theme.accentText : Theme.text
                             font.family: Theme.iconFont
                             font.pixelSize: 44
                         }
-                        Text {
+                        Label {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: btn.modelData.label
                             color: btn.selected ? Theme.accentText : Theme.text
-                            font.pixelSize: 20; font.bold: true
+                            font.pixelSize: 20; font.weight: Font.Medium
                         }
                     }
 
@@ -137,12 +137,12 @@ Overlay {
             opacity: root.holdMs(root.current) > 0 ? 1 : 0
             width: hint.implicitWidth + 32 + offset
             height: 40
-            Text {
+            Label {
                 id: hint
                 anchors.centerIn: parent
                 text: "Hold Enter or the mouse button for " + root.holdMs(root.current) / 1000 + " s"
                 color: Theme.text
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
             }
         }
 
@@ -159,13 +159,13 @@ Overlay {
                 spacing: 6
                 Repeater {
                     model: Session.warnings
-                    Text {
+                    Label {
                         required property string modelData
                         anchors.horizontalCenter: parent.horizontalCenter
                         // Nerd Font triangle-exclamation f071
                         text: String.fromCodePoint(0xf071) + "  " + modelData
                         color: Theme.accentText
-                        font.pixelSize: 16; font.bold: true
+                        font.pixelSize: 16; font.weight: Font.Medium
                     }
                 }
             }

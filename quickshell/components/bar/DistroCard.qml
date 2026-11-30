@@ -9,7 +9,7 @@ Card {
     width: Theme.bar(40) + offset; height: Theme.bar(38); offset: Theme.bar(Theme.shadow)
     fill: Ui.controlCenter ? Theme.accent : Theme.face
 
-    Text {
+    Label {
         anchors.centerIn: parent
         text: String.fromCodePoint(SystemInfo.logo)
         color: Ui.controlCenter ? Theme.accentText : Theme.text

@@ -48,12 +48,12 @@ Overlay {
         Keys.onReleased: event => { if (event.key === Qt.Key_Alt || event.key === Qt.Key_AltGr) Switcher.released(); }
     }
 
-    Text {
+    Label {
         anchors.centerIn: parent
         visible: Switcher.windows.length === 0
         text: "No windows"
         color: Theme.paper
-        font.pixelSize: 20; font.bold: true
+        font.pixelSize: 20; font.weight: Font.Medium
     }
 
     Flow {
@@ -101,20 +101,20 @@ Overlay {
                             implicitSize: 20
                             source: Quickshell.iconPath(card.entry?.icon ?? "", true) || Quickshell.iconPath("application-x-executable")
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: frame.width - 28 - wsLabel.width - 8
                             elide: Text.ElideRight
                             text: card.entry?.name ?? card.modelData?.appId ?? ""
                             color: card.selected ? Theme.accentText : Theme.text
-                            font.pixelSize: 14; font.bold: true
+                            font.pixelSize: 14; font.weight: Font.Medium
                         }
-                        Text {
+                        Label {
                             id: wsLabel
                             anchors.verticalCenter: parent.verticalCenter
                             text: Compositor.place(card.modelData)?.workspace ?? ""
                             color: card.selected ? Theme.accentText : Theme.muted
-                            font.pixelSize: 12; font.bold: true
+                            font.pixelSize: 12; font.weight: Font.Medium
                         }
                     }
                 }

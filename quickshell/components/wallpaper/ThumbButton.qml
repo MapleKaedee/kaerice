@@ -1,5 +1,6 @@
 import QtQuick
 import qs.config
+import qs.components.base
 
 // Small glyph button in the corner of a thumbnail. hot = accent (armed), busy = turning.
 Rectangle {
@@ -13,7 +14,7 @@ Rectangle {
     color: hot ? Theme.accent : area.containsMouse ? Theme.hover : Theme.face
     border.width: Theme.stroke(2); border.color: Theme.line
 
-    Text {
+    Label {
         id: icon
         anchors.centerIn: parent
         text: String.fromCodePoint(root.glyph)

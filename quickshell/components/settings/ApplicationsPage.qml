@@ -68,11 +68,11 @@ Column {
     }
 
     SettingRow { label: "Autostart"; hint: "Commands that run at login" }
-    Text {
+    Label {
         visible: root.entries.length === 0
         text: "None"
         color: Theme.muted
-        font.pixelSize: 13; font.bold: true
+        font.pixelSize: 13; font.weight: Font.Medium
     }
     Repeater {
         model: root.entries
@@ -82,21 +82,21 @@ Column {
             width: root.width; height: 52; offset: Theme.depth(3)
             Column {
                 anchors { left: parent.left; leftMargin: 14; right: remove.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                Text {
+                Label {
                     width: parent.width
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: entry.modelData.name || entry.modelData.file
                     color: Theme.text
-                    font.pixelSize: 13; font.bold: true
+                    font.pixelSize: 13; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     width: parent.width
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: entry.modelData.command
                     color: Theme.muted
-                    font.pixelSize: 11; font.bold: true
+                    font.pixelSize: 11; font.weight: Font.Medium
                 }
             }
             TextButton {
@@ -119,6 +119,7 @@ Column {
             line: field.activeFocus ? Theme.accent : Theme.line
             TextInput {
                 id: field
+                font.family: Theme.font
                 anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                 verticalAlignment: TextInput.AlignVCenter
                 clip: true
@@ -127,9 +128,9 @@ Column {
                 selectionColor: Theme.accent
                 selectedTextColor: Theme.accentText
                 color: Theme.text
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
                 onAccepted: root.add()
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !field.text
                     text: "A command, like nm-applet --indicator"
@@ -151,7 +152,7 @@ Column {
         width: root.width; height: err.implicitHeight + 20 + offset
         offset: Theme.depth(3)
         fill: Theme.accent
-        Text {
+        Label {
             id: err
             x: 12; y: 10
             width: parent.width - 24
@@ -159,7 +160,7 @@ Column {
             textFormat: Text.PlainText
             text: root.error
             color: Theme.accentText
-            font.pixelSize: 13; font.bold: true
+            font.pixelSize: 13; font.weight: Font.Medium
         }
     }
 
@@ -188,7 +189,7 @@ Column {
                     Keys.onEnterPressed: toggle()
                     Keys.onSpacePressed: toggle()
 
-                    Text {
+                    Label {
                         id: icon
                         anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
                         width: 26
@@ -197,15 +198,15 @@ Column {
                         color: Theme.text
                         font.family: Theme.iconFont; font.pixelSize: 17
                     }
-                    Text {
+                    Label {
                         anchors { left: icon.right; leftMargin: 12; right: chevron.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         elide: Text.ElideRight
                         textFormat: Text.PlainText
                         text: group.info ? root.appName(group.info.app) : mime.running ? "Loading" : "Unknown"
                         color: Theme.text
-                        font.pixelSize: 13; font.bold: true
+                        font.pixelSize: 13; font.weight: Font.Medium
                     }
-                    Text {
+                    Label {
                         id: chevron
                         anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
                         text: String.fromCodePoint(group.open ? 0xf077 : 0xf078) // chevron-up / chevron-down

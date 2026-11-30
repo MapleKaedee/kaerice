@@ -34,18 +34,18 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: 14
 
-            Text {
+            Label {
                 anchors.verticalCenter: parent.verticalCenter
                 // Nerd Font: caps arrow f0632, numeric f03a0
                 text: String.fromCodePoint(root.caps ? 0xf0632 : 0xf03a0)
                 color: card.text
                 font.family: Theme.iconFont; font.pixelSize: 24
             }
-            Text {
+            Label {
                 anchors.verticalCenter: parent.verticalCenter
                 text: (root.caps ? "Caps Lock " : "Num Lock ") + (LockKeys.on ? "ON" : "OFF")
                 color: card.text
-                font.pixelSize: 16; font.bold: true
+                font.pixelSize: 16; font.weight: Font.Medium
             }
         }
     }

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.config
+import qs.components.base
 
 // One setting in a page Column: label and hint on the left, its control on the right.
 Item {
@@ -15,20 +16,20 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: root.width - (slot.width ? slot.width + 16 : 0)
         spacing: 2
-        Text {
+        Label {
             width: parent.width
             wrapMode: Text.Wrap
             text: root.label
             color: Theme.text
-            font.pixelSize: 15; font.bold: true
+            font.pixelSize: 15; font.weight: Font.Medium
         }
-        Text {
+        Label {
             visible: text !== ""
             width: parent.width
             wrapMode: Text.Wrap
             text: root.hint
             color: Theme.muted
-            font.pixelSize: 12; font.bold: true
+            font.pixelSize: 12; font.weight: Font.Medium
         }
     }
     Item {

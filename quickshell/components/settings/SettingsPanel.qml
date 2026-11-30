@@ -60,13 +60,13 @@ Overlay {
             width: 210
             spacing: 6
 
-            Text {
+            Label {
                 height: 44
                 leftPadding: 10
                 verticalAlignment: Text.AlignVCenter
                 text: "Settings"
                 color: Theme.text
-                font.pixelSize: 22; font.bold: true
+                font.pixelSize: 22; font.weight: Font.Medium
             }
 
             Repeater {
@@ -84,7 +84,7 @@ Overlay {
                     Row {
                         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                         spacing: 12
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 20
                             horizontalAlignment: Text.AlignHCenter
@@ -92,11 +92,11 @@ Overlay {
                             color: item.selected ? Theme.accentText : Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: item.modelData.title
                             color: item.selected ? Theme.accentText : Theme.text
-                            font.pixelSize: 14; font.bold: true
+                            font.pixelSize: 14; font.weight: Font.Medium
                         }
                     }
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: { root.current = item.index; panel.forceActiveFocus(); } }
@@ -114,14 +114,14 @@ Overlay {
         Item {
             anchors { left: nav.right; leftMargin: 14 + Theme.border; right: parent.right; top: parent.top; bottom: parent.bottom }
 
-            Text {
+            Label {
                 id: title
                 x: 22; y: 14
                 height: 44
                 verticalAlignment: Text.AlignVCenter
                 text: root.pages[root.current].title
                 color: Theme.text
-                font.pixelSize: 22; font.bold: true
+                font.pixelSize: 22; font.weight: Font.Medium
             }
             IconButton {
                 anchors { right: parent.right; rightMargin: 24; verticalCenter: title.verticalCenter }

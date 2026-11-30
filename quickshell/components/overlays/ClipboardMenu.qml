@@ -60,10 +60,11 @@ Overlay {
 
                     TextInput {
                         id: search
+                        font.family: Theme.font
                         anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
                         verticalAlignment: TextInput.AlignVCenter
                         color: Theme.text
-                        font.pixelSize: 17; font.bold: true
+                        font.pixelSize: 17; font.weight: Font.Medium
                         onTextChanged: { root.query = text; list.currentIndex = 0; }
                         Keys.onEscapePressed: root.dismissed()
                         Keys.onUpPressed: list.decrementCurrentIndex()
@@ -75,7 +76,7 @@ Overlay {
                             else event.accepted = false;
                         }
 
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !search.text
                             text: String.fromCodePoint(0xf0ea) + "  Search clipboard…"
@@ -94,13 +95,13 @@ Overlay {
                     height: 50
                     offset: Theme.depth(3)
                     fill: root.confirmWipe ? Theme.accent : Theme.face
-                    Text {
+                    Label {
                         anchors.centerIn: parent
                         text: root.confirmWipe ? "Clear all?" : String.fromCodePoint(0xf1f8)
                         color: root.confirmWipe ? Theme.accentText : Theme.text
                         font.family: Theme.iconFont
                         font.pixelSize: root.confirmWipe ? 14 : 18
-                        font.bold: true
+                        font.weight: Font.Medium
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -113,7 +114,7 @@ Overlay {
                 }
             }
 
-            Text {
+            Label {
                 visible: !Clipboard.available || root.results.length === 0
                 text: !Clipboard.available ? "cliphist is not installed: sudo pacman -S cliphist"
                     : Clipboard.entries.length === 0 ? "Clipboard history is empty" : "No match"
@@ -156,24 +157,24 @@ Overlay {
                         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                         spacing: 10
 
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: row.binary
                             text: String.fromCodePoint(0xf03e) // image
                             color: row.fg
                             font.family: Theme.iconFont; font.pixelSize: 15
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: list.width - 70
                             text: row.modelData.text.replace(/\s+/g, " ")
                             elide: Text.ElideRight
                             color: row.fg
-                            font.pixelSize: 14; font.bold: row.current
+                            font.pixelSize: 14; font.weight: row.current ? Font.Medium : Font.Normal
                         }
                     }
 
-                    Text {
+                    Label {
                         visible: row.current
                         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         text: String.fromCodePoint(0xf00d) // x

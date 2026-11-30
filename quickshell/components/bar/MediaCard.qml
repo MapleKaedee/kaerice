@@ -18,7 +18,7 @@ Card {
         anchors.centerIn: parent
         spacing: Theme.bar(12)
 
-        Text { // Nerd Font music, shown instead of the controls when nothing plays
+        Label { // Nerd Font music, shown instead of the controls when nothing plays
             anchors.verticalCenter: parent.verticalCenter
             visible: !Media.active
             text: String.fromCodePoint(0xf001)
@@ -50,13 +50,13 @@ Card {
             enabled: Media.player?.canGoNext ?? false
             onClicked: Media.next()
         }
-        Text {
+        Label {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(implicitWidth, root.maxTextWidth)
             elide: Text.ElideRight
             text: !Media.active ? "No media playing" : Media.artist ? Media.title + " - " + Media.artist : Media.title
             color: Media.playing ? Theme.text : Theme.muted
-            font.pixelSize: Theme.bar(14); font.bold: true
+            font.pixelSize: Theme.bar(14); font.weight: Font.Medium
         }
     }
 }

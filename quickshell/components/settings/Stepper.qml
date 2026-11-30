@@ -30,11 +30,11 @@ Card {
         enabled: root.lower !== undefined
         onClicked: root.pick(root.lower)
     }
-    Text {
+    Label {
         anchors.centerIn: parent
         text: root.format(root.value)
         color: Theme.text
-        font.pixelSize: 14; font.bold: true
+        font.pixelSize: 14; font.weight: Font.Medium
     }
     Button { // plus
         anchors.right: parent.right

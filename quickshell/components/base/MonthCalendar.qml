@@ -42,7 +42,7 @@ Item {
                 property int glyph
                 signal clicked()
                 width: 38; height: 36; offset: Theme.depth(3)
-                Text {
+                Label {
                     anchors.centerIn: parent
                     text: String.fromCodePoint(arrow.glyph)
                     color: Theme.text
@@ -52,11 +52,11 @@ Item {
             }
 
             Arrow { glyph: 0xf053; onClicked: root.move(-1) } // chevron-left
-            Text {
+            Label {
                 anchors.centerIn: parent
                 text: root.locale.standaloneMonthName(root.shown.getMonth()) + " " + root.shown.getFullYear()
                 color: Theme.text
-                font.pixelSize: 18; font.bold: true
+                font.pixelSize: 18; font.weight: Font.Medium
                 MouseArea { anchors.fill: parent; onClicked: root.reset() }
             }
             Arrow { anchors.right: parent.right; glyph: 0xf054; onClicked: root.move(1) } // chevron-right
@@ -70,13 +70,13 @@ Item {
             // weekday names, starting at the locale's first day
             Repeater {
                 model: 7
-                Text {
+                Label {
                     required property int index
                     width: 40; height: 24
                     horizontalAlignment: Text.AlignHCenter
                     text: root.locale.dayName((root.locale.firstDayOfWeek + index) % 7, Locale.ShortFormat)
                     color: Theme.muted
-                    font.pixelSize: 12; font.bold: true
+                    font.pixelSize: 12; font.weight: Font.Medium
                 }
             }
 
@@ -93,11 +93,11 @@ Item {
                     color: isToday ? Theme.accent : "transparent"
                     border.width: isToday ? Theme.border : 0
                     border.color: Theme.line
-                    Text {
+                    Label {
                         anchors.centerIn: parent
                         text: parent.day.getDate()
                         color: parent.isToday ? Theme.accentText : parent.inMonth ? Theme.text : Theme.muted
-                        font.pixelSize: 14; font.bold: parent.inMonth
+                        font.pixelSize: 14; font.weight: parent.inMonth ? Font.Medium : Font.Normal
                     }
                 }
             }

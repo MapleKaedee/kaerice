@@ -83,6 +83,7 @@ Column {
             line: hex.activeFocus ? Theme.accent : Theme.line
             TextInput {
                 id: hex
+                font.family: Theme.font
                 anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                 verticalAlignment: TextInput.AlignVCenter
                 clip: true
@@ -91,7 +92,7 @@ Column {
                 selectionColor: Theme.accent
                 selectedTextColor: Theme.accentText
                 color: Theme.text
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
                 validator: RegularExpressionValidator { regularExpression: /#?[0-9a-fA-F]{6}/ }
                 Component.onCompleted: text = root.accent
                 onTextEdited: if (acceptableInput) root.setAccent("#" + text.slice(-6).toLowerCase())
@@ -157,7 +158,7 @@ Column {
         Keys.onEnterPressed: open = !open
         Keys.onSpacePressed: open = !open
 
-        Text {
+        Label {
             id: cursorIcon
             anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
             width: 26
@@ -166,14 +167,14 @@ Column {
             color: Theme.text
             font.family: Theme.iconFont; font.pixelSize: 17
         }
-        Text {
+        Label {
             anchors { left: cursorIcon.right; leftMargin: 12; right: chevron.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
             elide: Text.ElideRight
             text: Cursor.theme || "None"
             color: Theme.text
-            font.pixelSize: 13; font.bold: true
+            font.pixelSize: 13; font.weight: Font.Medium
         }
-        Text {
+        Label {
             id: chevron
             anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
             text: String.fromCodePoint(cursorBox.open ? 0xf077 : 0xf078) // chevron-up / chevron-down

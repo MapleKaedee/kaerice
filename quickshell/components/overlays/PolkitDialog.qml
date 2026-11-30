@@ -37,21 +37,21 @@ Overlay {
 
             Row {
                 spacing: 10
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: String.fromCodePoint(0xf084) // Nerd Font key
                     color: Theme.text
                     font.family: Theme.iconFont; font.pixelSize: 20
                 }
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Authentication required"
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                 }
             }
 
-            Text {
+            Label {
                 width: parent.width
                 text: root.flow?.message ?? ""
                 textFormat: Text.PlainText
@@ -60,13 +60,13 @@ Overlay {
                 font.pixelSize: 14
             }
 
-            Text {
+            Label {
                 width: parent.width
                 text: root.flow?.selectedIdentity?.displayName || root.flow?.selectedIdentity?.string || ""
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
                 color: Theme.muted
-                font.pixelSize: 13; font.bold: true
+                font.pixelSize: 13; font.weight: Font.Medium
             }
 
             Card {
@@ -74,6 +74,7 @@ Overlay {
                 offset: Theme.depth(3)
                 TextInput {
                     id: input
+                    font.family: Theme.font
                     anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
                     verticalAlignment: TextInput.AlignVCenter
                     echoMode: root.flow?.responseVisible ? TextInput.Normal : TextInput.Password
@@ -82,11 +83,11 @@ Overlay {
                     readOnly: root.waiting
                     clip: true
                     color: Theme.text
-                    font.pixelSize: 16; font.bold: true
+                    font.pixelSize: 16; font.weight: Font.Medium
                     onAccepted: root.answer()
                     Keys.onEscapePressed: root.dismissed()
 
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: input.text === ""
                         text: root.waiting ? "Checking..." : (root.flow?.inputPrompt ?? "").replace(/:\s*$/, "") || "Password"
@@ -97,14 +98,14 @@ Overlay {
                 }
             }
 
-            Text {
+            Label {
                 width: parent.width
                 visible: text !== ""
                 text: root.flow?.supplementaryMessage || (root.flow?.failed ? "Wrong password, try again" : "")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 color: root.flow?.supplementaryIsError || root.flow?.failed ? Theme.highlight : Theme.muted
-                font.pixelSize: 13; font.bold: true
+                font.pixelSize: 13; font.weight: Font.Medium
             }
 
             Row {

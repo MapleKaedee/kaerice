@@ -49,11 +49,11 @@ Overlay {
                 width: parent.width
                 height: 36
 
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Wi-Fi" + (Wifi.device ? "  ·  " + Wifi.device : "")
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                 }
 
                 Row {
@@ -63,7 +63,7 @@ Overlay {
                     Card {
                         visible: Wifi.powered
                         width: 38; height: 36; offset: Theme.depth(3)
-                        Text {
+                        Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(0xf021) // refresh
                             color: Theme.text
@@ -75,7 +75,7 @@ Overlay {
                         visible: Wifi.device !== ""
                         width: 38; height: 36; offset: Theme.depth(3)
                         fill: Wifi.powered ? Theme.accent : Theme.face
-                        Text {
+                        Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(0xf011) // power
                             color: Wifi.powered ? Theme.accentText : Theme.text
@@ -86,7 +86,7 @@ Overlay {
                 }
             }
 
-            Text {
+            Label {
                 width: parent.width
                 visible: text !== ""
                 text: Wifi.note
@@ -139,27 +139,27 @@ Overlay {
                             // signal: filled bars + faded rest
                             Row {
                                 anchors.verticalCenter: parent.verticalCenter
-                                Text {
+                                Label {
                                     text: "▂▄▆█".slice(0, root.bars(row.net.dbm))
                                     color: row.fg
                                     font.family: Theme.iconFont; font.pixelSize: 14
                                 }
-                                Text {
+                                Label {
                                     text: "▂▄▆█".slice(root.bars(row.net.dbm))
                                     color: row.fg
                                     opacity: 0.25
                                     font.family: Theme.iconFont; font.pixelSize: 14
                                 }
                             }
-                            Text {
+                            Label {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: 230
                                 text: row.net.name
                                 elide: Text.ElideRight
                                 color: row.fg
-                                font.pixelSize: 14; font.bold: true
+                                font.pixelSize: 14; font.weight: Font.Medium
                             }
-                            Text {
+                            Label {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: row.net.type !== "open"
                                 text: String.fromCodePoint(0xf023) // lock
@@ -169,7 +169,7 @@ Overlay {
                         }
 
                         // disconnect button on the connected network
-                        Text {
+                        Label {
                             visible: row.net.connected
                             anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                             text: String.fromCodePoint(0xf00d) // x
@@ -191,6 +191,7 @@ Overlay {
 
                         TextInput {
                             id: pass
+                            font.family: Theme.font
                             anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                             verticalAlignment: TextInput.AlignVCenter
                             echoMode: TextInput.Password
@@ -209,7 +210,7 @@ Overlay {
                                 Wifi.connect(row.net, secret);
                             }
 
-                            Text {
+                            Label {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: !pass.text
                                 text: "Password, then Enter"

@@ -38,17 +38,17 @@ Item {
             fill: Theme.accent
             Column {
                 anchors.centerIn: parent
-                Text {
+                Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "HH:mm")
                     color: Theme.accentText
-                    font.pixelSize: 72; font.bold: true
+                    font.pixelSize: 72; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "dddd, d MMMM yyyy")
                     color: Theme.accentText
-                    font.pixelSize: 16; font.bold: true
+                    font.pixelSize: 16; font.weight: Font.Medium
                 }
             }
         }
@@ -72,22 +72,22 @@ Item {
                         fillMode: Image.PreserveAspectCrop
                         sourceSize: Qt.size(88, 88)
                     }
-                    Text {
+                    Label {
                         anchors.centerIn: parent
                         visible: face.status !== Image.Ready
                         text: (Greeter.user?.name ?? "?").charAt(0).toUpperCase()
                         color: Theme.accentText
-                        font.pixelSize: 20; font.bold: true
+                        font.pixelSize: 20; font.weight: Font.Medium
                     }
                 }
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 58
                     text: Greeter.user?.name ?? ""
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                 }
             }
         }
@@ -98,7 +98,7 @@ Item {
             Row {
                 anchors { fill: parent; leftMargin: 18; rightMargin: 18 }
                 spacing: 14
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: String.fromCodePoint(0xf023) // Nerd Font lock
                     color: Theme.text
@@ -106,6 +106,7 @@ Item {
                 }
                 TextInput {
                     id: input
+                    font.family: Theme.font
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 40
                     echoMode: TextInput.Password
@@ -113,14 +114,14 @@ Item {
                     readOnly: Greeter.busy
                     focus: true
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                     Component.onCompleted: forceActiveFocus()
                     onAccepted: { root.sessionsOpen = false; Greeter.login(text); text = ""; }
                     Keys.onEscapePressed: { if (root.sessionsOpen) root.sessionsOpen = false; else text = ""; }
                     Keys.onUpPressed: Greeter.nextSession(-1)
                     Keys.onDownPressed: Greeter.nextSession(1)
 
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: input.text === ""
                         text: Greeter.prompt || (Greeter.busy ? "Checking..." : "Password")
@@ -141,22 +142,22 @@ Item {
             Row {
                 anchors { fill: parent; leftMargin: 18; rightMargin: 18 }
                 spacing: 14
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: String.fromCodePoint(0xf108) // Nerd Font desktop
                     color: Theme.text
                     font.family: Theme.iconFont; font.pixelSize: 18
                 }
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 64
                     text: Greeter.session?.name ?? "No session"
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
                     color: Theme.text
-                    font.pixelSize: 16; font.bold: true
+                    font.pixelSize: 16; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: String.fromCodePoint(root.sessionsOpen ? 0xf0d8 : 0xf0d7) // Nerd Font caret
                     color: Theme.muted
@@ -186,13 +187,13 @@ Item {
                             width: list.width; height: 40
                             radius: Theme.corner(6)
                             color: current ? Theme.accent : row.containsMouse ? Theme.hover : "transparent"
-                            Text {
+                            Label {
                                 anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
                                 text: modelData.name
                                 textFormat: Text.PlainText
                                 elide: Text.ElideRight
                                 color: current ? Theme.accentText : Theme.text
-                                font.pixelSize: 16; font.bold: true
+                                font.pixelSize: 16; font.weight: Font.Medium
                             }
                             MouseArea {
                                 id: row
@@ -213,7 +214,7 @@ Item {
             width: Math.min(errText.implicitWidth + 32, 380) + offset
             height: errText.height + 20 + offset
             fill: Theme.accent
-            Text {
+            Label {
                 id: errText
                 anchors.centerIn: parent
                 width: Math.min(implicitWidth, 380 - 32)
@@ -222,7 +223,7 @@ Item {
                 text: problem
                 textFormat: Text.PlainText
                 color: Theme.accentText
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
             }
         }
     }

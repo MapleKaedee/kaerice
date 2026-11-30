@@ -59,11 +59,11 @@ Overlay {
         radius: Theme.corner(4)
         color: Theme.face
         border.width: Theme.stroke(2); border.color: Theme.line
-        Text {
+        Label {
             id: label
             anchors.centerIn: parent
             color: Theme.text
-            font.pixelSize: 11; font.bold: true
+            font.pixelSize: 11; font.weight: Font.Medium
         }
     }
 
@@ -89,15 +89,16 @@ Overlay {
 
                 TextInput {
                     id: search
+                    font.family: Theme.font
                     anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
                     verticalAlignment: TextInput.AlignVCenter
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                     Keys.onEscapePressed: root.dismissed()
                     Keys.onUpPressed: list.flick(0, 900)
                     Keys.onDownPressed: list.flick(0, -900)
 
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: !search.text
                         text: "Search keybinds…"
@@ -122,23 +123,23 @@ Overlay {
                     width: list.width
                     height: header ? 34 : Math.max(32, combos.implicitHeight + 8)
 
-                    Text {
+                    Label {
                         visible: row.header
                         anchors.bottom: parent.bottom
                         bottomPadding: 4
                         text: (row.modelData.header ?? "").toUpperCase()
                         color: Theme.highlight
-                        font.pixelSize: 13; font.bold: true
+                        font.pixelSize: 13; font.weight: Font.Medium
                     }
 
-                    Text {
+                    Label {
                         visible: !row.header
                         anchors { left: parent.left; verticalCenter: parent.verticalCenter }
                         width: parent.width - combos.width - 16
                         elide: Text.ElideRight
                         text: row.header ? "" : row.modelData.action.charAt(0).toUpperCase() + row.modelData.action.slice(1)
                         color: Theme.text
-                        font.pixelSize: 14; font.bold: true
+                        font.pixelSize: 14; font.weight: Font.Medium
                     }
 
                     // every combo for this action, "/" between them. Right-to-left flow, so the model is
@@ -162,12 +163,12 @@ Overlay {
                                     model: combo.modelData
                                     Keycap { required property string modelData; text: modelData }
                                 }
-                                Text {
+                                Label {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: combo.index > 0
                                     text: "/"
                                     color: Theme.muted
-                                    font.pixelSize: 13; font.bold: true
+                                    font.pixelSize: 13; font.weight: Font.Medium
                                 }
                             }
                         }
@@ -175,10 +176,10 @@ Overlay {
                 }
             }
 
-            Text {
+            Label {
                 text: root.matches.length + " of " + root.rows.length + " actions  ·  from " + Compositor.bindsSource + " descriptions"
                 color: Theme.muted
-                font.pixelSize: 12; font.bold: true
+                font.pixelSize: 12; font.weight: Font.Medium
             }
         }
     }

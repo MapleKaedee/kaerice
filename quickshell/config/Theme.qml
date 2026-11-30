@@ -5,7 +5,7 @@ import QtQuick
 import qs.services
 import "Contrast.js" as Contrast
 
-// Design tokens for kaerice: palette, fonts, card shape. The user's choices come from settings (Theme page).
+// Design tokens for kaerice (flat pastel): palette, fonts, card shape. The user's choices come from settings (Theme page).
 Singleton {
     // fixed, the same in both modes
     readonly property color ink: "#1c1c1c"         // behind wallpapers and previews, drawn on screenshots
@@ -15,27 +15,58 @@ Singleton {
 
     // by mode
     readonly property bool dark: Settings.get("theme.dark")
-    readonly property color face: dark ? "#262422" : paper          // card faces
+    readonly property color face: dark ? "#262422" : "#fffffc"      // cards, neutral pills, knobs
+    readonly property color panel: dark ? ink : paper               // overlay panels, under their cards
     readonly property color text: dark ? paper : ink                // text and icons on a face
-    readonly property color line: dark ? "#d8d3ca" : ink            // borders, hard shadows, dividers
-    readonly property color muted: "#8c8680"                        // secondary text
-    readonly property color hover: dark ? "#3a3733" : "#e4dfd6"     // row hover on a face
+    readonly property color line: dark ? "#6e6862" : "#4a4540"      // borders, hard shadows, dividers
+    readonly property color muted: dark ? "#8c8680" : "#5f5a54"     // secondary text
+    readonly property color hover: dark ? "#302d2a" : paper         // hover on a face; on a panel use face (same as paper in light)
+    readonly property color off: dark ? "#3a3733" : "#e4dfd6"       // toggles that are off, slider and ring tracks
+
+    // pastels, the same in both modes; text on them is ink
+    readonly property color pink: "#ffbde9"
+    readonly property color lilac: "#edb8ff"
+    readonly property color periwinkle: "#bfb2ff"
+    readonly property color babyBlue: "#a3c9ff"
+    readonly property color aqua: "#9ef7ff"
+    readonly property color mint: "#adffd6"
+    readonly property color lime: "#cfffb8"
+    readonly property color butter: "#fff9b2"
+    readonly property color apricot: "#ffd4a8"
+    readonly property color red: "#ffadad"
+
+    // one pastel per role
+    readonly property color selection: lilac
+    readonly property color network: periwinkle
+    readonly property color bluetooth: babyBlue
+    readonly property color audio: aqua
+    readonly property color time: mint
+    readonly property color battery: lime
+    readonly property color brightness: butter
+    readonly property color danger: red
 
     readonly property color accent: Settings.get("theme.accent")    // active / selected / alert
     readonly property color accentText: textOn(accent)              // text and icons on accent
     readonly property color highlight: Contrast.pick(face, accent, text) // accent text on a face, unless it is too faint there
-    readonly property var accents: ["#e8335a", "#f2622e", "#f5b82e", "#3fa34d", "#1f9e9e", "#2f7de1", "#8b5cf6", "#d946a8"] // presets
+    // presets as "#rrggbb" text: the setting stores text, and Choice compares with ===
+    readonly property var accents: [pink, lilac, periwinkle, babyBlue, aqua, mint, lime, butter, apricot, red].map(c => String(c))
     function textOn(fill: color): color { return Contrast.pick(fill, paper, ink); }
 
-    readonly property string iconFont: "JetBrainsMono Nerd Font"
+    // an active element: a pastel block in light, a pastel outline and text on a face in dark
+    function chipFill(c: color): color { return dark ? face : c; }
+    function chipText(c: color): color { return dark ? c : ink; }
+    function chipLine(c: color): color { return dark ? c : line; }
+
+    readonly property string font: "Maple Mono NF"
+    readonly property string iconFont: "Maple Mono NF" // kept apart from font: a text font the user picks may lack the Nerd Font glyphs
     readonly property string emojiFont: "Noto Color Emoji"
 
     readonly property int radius: Settings.get("theme.radius")
     readonly property int border: Settings.get("theme.border")
     readonly property int shadow: Settings.get("theme.shadow")      // default hard-shadow offset
-    // other sizes are written for the default shape (radius 8, border 3, shadow 4) and scale with the setting
-    function corner(px) { return Math.round(px * radius / 8); }
-    function stroke(px) { return Math.max(1, Math.round(px * border / 3)); }
+    // other sizes are written for radius 14, border 2 and a shadow of 4, and scale with the setting
+    function corner(px) { return Math.round(px * radius / 14); }
+    function stroke(px) { return Math.max(1, Math.round(px * border / 2)); }
     function depth(px) { return Math.round(px * shadow / 4); }
     // the same for the bar's cards: written for a height of 38
     readonly property int barSize: Settings.get("bar.size")

@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // Nerd Font glyph button: text color, highlight on hover, muted when disabled (Item.enabled also disables the MouseArea).
-Text {
+Label {
     id: btn
     signal clicked()
     property color baseColor: Theme.text

@@ -58,13 +58,13 @@ Overlay {
                 width: parent.width; height: 36
                 radius: Theme.corner(6)
                 color: backArea.containsMouse ? Theme.hover : "transparent"
-                Text {
+                Label {
                     anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
                     text: String.fromCodePoint(0xf053) + "  " + (root.path[root.path.length - 1]?.text ?? "") // chevron-left
                     color: Theme.muted
-                    font.family: Theme.iconFont; font.pixelSize: 14; font.bold: true
+                    font.family: Theme.iconFont; font.pixelSize: 14; font.weight: Font.Medium
                 }
                 MouseArea { id: backArea; anchors.fill: parent; hoverEnabled: true; onClicked: root.back() }
             }
@@ -111,7 +111,7 @@ Overlay {
                         visible: !row.separator
                         anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
                         spacing: 10
-                        Text {
+                        Label {
                             id: check
                             anchors.verticalCenter: parent.verticalCenter
                             visible: row.checkable
@@ -128,16 +128,16 @@ Overlay {
                             implicitSize: 18
                             source: row.modelData?.icon ?? ""
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: row.width - 20 - (check.visible ? check.width + 10 : 0) - (icon.visible ? 28 : 0) - (more.visible ? 20 : 0)
                             elide: Text.ElideRight
                             text: row.modelData?.text ?? ""
                             color: row.fg
-                            font.pixelSize: 14; font.bold: true
+                            font.pixelSize: 14; font.weight: Font.Medium
                         }
                     }
-                    Text {
+                    Label {
                         id: more
                         visible: row.modelData?.hasChildren ?? false
                         anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }

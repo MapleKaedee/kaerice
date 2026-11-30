@@ -29,11 +29,11 @@ Overlay {
                 width: parent.width
                 height: 36
 
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Notifications"
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                 }
 
                 Row {
@@ -43,7 +43,7 @@ Overlay {
                     Card {
                         width: 38; height: 36; offset: Theme.depth(3)
                         fill: Notifs.dnd ? Theme.accent : Theme.face
-                        Text {
+                        Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(Notifs.dnd ? 0xf1f6 : 0xf0f3) // bell-slash / bell
                             color: Notifs.dnd ? Theme.accentText : Theme.text
@@ -54,7 +54,7 @@ Overlay {
                     Card {
                         visible: Notifs.count > 0
                         width: 38; height: 36; offset: Theme.depth(3)
-                        Text {
+                        Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(0xf1f8) // trash
                             color: Theme.text
@@ -65,7 +65,7 @@ Overlay {
                 }
             }
 
-            Text {
+            Label {
                 visible: Notifs.count === 0 || Notifs.dnd
                 text: Notifs.count === 0 ? "No notifications" : "Do not disturb is on"
                 color: Theme.text

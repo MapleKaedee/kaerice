@@ -51,10 +51,11 @@ Overlay {
 
                 TextInput {
                     id: search
+                    font.family: Theme.font
                     anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
                     verticalAlignment: TextInput.AlignVCenter
                     color: Theme.text
-                    font.pixelSize: 18; font.bold: true
+                    font.pixelSize: 18; font.weight: Font.Medium
                     onTextChanged: { root.query = text; grid.currentIndex = 0; }
                     Keys.onEscapePressed: root.dismissed()
                     Keys.onLeftPressed: grid.moveCurrentIndexLeft()
@@ -64,7 +65,7 @@ Overlay {
                     Keys.onReturnPressed: root.pick(root.results[grid.currentIndex])
                     Keys.onEnterPressed: root.pick(root.results[grid.currentIndex])
 
-                    Text {
+                    Label {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: !search.text
                         text: "Search emoji…"
@@ -96,7 +97,7 @@ Overlay {
                     border.width: current ? Theme.border : 0
                     border.color: Theme.line
 
-                    Text {
+                    Label {
                         anchors.centerIn: parent
                         text: cell.modelData.e
                         font.family: Theme.emojiFont
@@ -112,12 +113,12 @@ Overlay {
             }
 
             // name of the selected emoji, or why the grid is empty
-            Text {
+            Label {
                 width: parent.width
                 elide: Text.ElideRight
                 text: root.results.length === 0 ? "No emoji found" : (root.results[grid.currentIndex]?.name ?? "")
                 color: Theme.muted
-                font.pixelSize: 14; font.bold: true
+                font.pixelSize: 14; font.weight: Font.Medium
             }
         }
     }

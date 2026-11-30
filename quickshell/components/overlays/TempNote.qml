@@ -36,11 +36,11 @@ Overlay {
 
             Item {
                 width: parent.width; height: 40
-                Text {
+                Label {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Note"
                     color: Theme.text
-                    font.pixelSize: 20; font.bold: true
+                    font.pixelSize: 20; font.weight: Font.Medium
                 }
                 Row {
                     anchors { right: parent.right; verticalCenter: parent.verticalCenter }
@@ -84,6 +84,7 @@ Overlay {
 
                     TextEdit {
                         id: edit
+                        font.family: Theme.font
                         width: flick.width
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
@@ -95,7 +96,7 @@ Overlay {
                         onCursorRectangleChanged: flick.follow(cursorRectangle)
                         Keys.onEscapePressed: root.dismissed()
 
-                        Text {
+                        Label {
                             visible: !edit.text
                             text: "Write anything. It stays until you clear it."
                             color: Theme.muted
@@ -105,10 +106,10 @@ Overlay {
                 }
             }
 
-            Text {
+            Label {
                 text: edit.length + " characters  ·  saved automatically  ·  Esc to close"
                 color: Theme.muted
-                font.pixelSize: 12; font.bold: true
+                font.pixelSize: 12; font.weight: Font.Medium
             }
         }
     }

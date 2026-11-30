@@ -14,11 +14,11 @@ Column {
     width: parent?.width ?? 0
     spacing: 8
 
-    Text {
+    Label {
         visible: root.nodes.length === 0
         text: "No device"
         color: Theme.muted
-        font.pixelSize: 13; font.bold: true
+        font.pixelSize: 13; font.weight: Font.Medium
     }
     Repeater {
         model: root.nodes
@@ -34,7 +34,7 @@ Column {
             Keys.onEnterPressed: root.picked(modelData)
             Keys.onSpacePressed: root.picked(modelData)
 
-            Text {
+            Label {
                 id: icon
                 anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
                 width: 26
@@ -45,17 +45,17 @@ Column {
             }
             Column {
                 anchors { left: icon.right; leftMargin: 12; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                Text {
+                Label {
                     width: parent.width
                     elide: Text.ElideRight
                     text: root.label(row.modelData)
                     color: row.active ? Theme.accentText : Theme.text
-                    font.pixelSize: 13; font.bold: true
+                    font.pixelSize: 13; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     text: row.active ? "Active" : "Available"
                     color: row.active ? Theme.accentText : Theme.muted
-                    font.pixelSize: 11; font.bold: true
+                    font.pixelSize: 11; font.weight: Font.Medium
                 }
             }
             MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: root.picked(row.modelData) }

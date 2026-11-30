@@ -117,7 +117,7 @@ Overlay {
         width: 46; height: 42; offset: Theme.depth(3)
         fill: active ? Theme.accent : Theme.face
         opacity: enabled ? 1 : 0.4
-        Text {
+        Label {
             anchors.centerIn: parent
             text: String.fromCodePoint(btn.glyph)
             color: btn.active ? Theme.accentText : Theme.text
@@ -167,14 +167,14 @@ Overlay {
     }
 
     // here, not a notification: popups sit below this overlay
-    Text {
+    Label {
         anchors.horizontalCenter: parent.horizontalCenter
         y: toolbar.y + toolbar.height + 4
         visible: root.error !== ""
         text: root.error
         textFormat: Text.PlainText
         color: Theme.paper
-        font.pixelSize: 14; font.bold: true
+        font.pixelSize: 14; font.weight: Font.Medium
     }
 
     // the image, in an ink frame with a hard shadow

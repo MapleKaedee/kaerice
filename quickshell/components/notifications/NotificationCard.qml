@@ -25,23 +25,23 @@ Card {
         width: parent.width - 24
         spacing: 4
 
-        Text {
+        Label {
             width: parent.width - (card.closable ? 22 : 0)
             text: card.notification.appName + (card.time ? "  ·  " + card.time : "")
             textFormat: Text.PlainText
             color: card.critical ? Theme.accentText : Theme.highlight
-            font.bold: true; font.pixelSize: 11
+            font.weight: Font.Medium; font.pixelSize: 11
             elide: Text.ElideRight
         }
-        Text {
+        Label {
             width: parent.width - (card.closable ? 22 : 0)
             text: card.notification.summary
             textFormat: Text.PlainText
             color: card.fg
-            font.bold: true; font.pixelSize: 15
+            font.weight: Font.Medium; font.pixelSize: 15
             wrapMode: Text.Wrap
         }
-        Text {
+        Label {
             width: parent.width
             visible: text.length > 0
             text: card.notification.body
@@ -54,7 +54,7 @@ Card {
         }
     }
 
-    Text {
+    Label {
         visible: card.closable
         anchors { top: parent.top; right: parent.right; margins: 10 }
         text: String.fromCodePoint(0xf00d) // x

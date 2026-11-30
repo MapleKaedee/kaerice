@@ -27,13 +27,12 @@ Overlay {
     // close the panel, then run an action that opens something else
     function then(fn) { Ui.controlCenter = false; fn(); }
 
-    // square icon button with a hard shadow
     component SquareButton: Card {
         id: sq
         property int glyph
         signal clicked()
         width: 48; height: 48; offset: Theme.depth(3)
-        Text {
+        Label {
             anchors.centerIn: parent
             text: String.fromCodePoint(sq.glyph)
             color: Theme.text
@@ -62,7 +61,7 @@ Overlay {
                 radius: Theme.corner(6)
                 color: tile.active ? Theme.accent : Theme.face
                 border.width: Theme.stroke(2); border.color: Theme.line
-                Text {
+                Label {
                     anchors.centerIn: parent
                     text: String.fromCodePoint(tile.glyph)
                     color: tile.active ? Theme.accentText : Theme.text
@@ -72,19 +71,19 @@ Overlay {
             }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
-                Text {
+                Label {
                     width: tile.width - tile.offset - 76
                     elide: Text.ElideRight
                     text: tile.title
                     color: Theme.text
-                    font.pixelSize: 14; font.bold: true
+                    font.pixelSize: 14; font.weight: Font.Medium
                 }
-                Text {
+                Label {
                     width: tile.width - tile.offset - 76
                     elide: Text.ElideRight
                     text: tile.subtitle
                     color: Theme.muted
-                    font.pixelSize: 12; font.bold: true
+                    font.pixelSize: 12; font.weight: Font.Medium
                 }
             }
         }
@@ -102,17 +101,17 @@ Overlay {
         Column {
             anchors.centerIn: parent
             spacing: 4
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: String.fromCodePoint(tog.glyph)
                 color: tog.active ? Theme.accentText : Theme.text
                 font.family: Theme.iconFont; font.pixelSize: 18
             }
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: tog.label
                 color: tog.active ? Theme.accentText : Theme.text
-                font.pixelSize: 11; font.bold: true
+                font.pixelSize: 11; font.weight: Font.Medium
             }
         }
         MouseArea { anchors.fill: parent; onClicked: tog.clicked() }
@@ -129,7 +128,7 @@ Overlay {
         signal iconClicked()
         width: root.panelWidth - 32
         spacing: 12
-        Text {
+        Label {
             anchors.verticalCenter: parent.verticalCenter
             width: 24
             text: String.fromCodePoint(lvl.glyph)
@@ -144,13 +143,13 @@ Overlay {
             value: lvl.value
             onMoved: v => lvl.moved(v)
         }
-        Text {
+        Label {
             anchors.verticalCenter: parent.verticalCenter
             width: 52
             horizontalAlignment: Text.AlignRight
             text: lvl.valueText
             color: Theme.text
-            font.pixelSize: 14; font.bold: true
+            font.pixelSize: 14; font.weight: Font.Medium
         }
     }
 
@@ -176,15 +175,15 @@ Overlay {
                 Column {
                     anchors { left: avatar.right; leftMargin: 14; verticalCenter: parent.verticalCenter }
                     spacing: 3
-                    Text {
+                    Label {
                         text: Account.name
                         color: Theme.text
-                        font.pixelSize: 18; font.bold: true
+                        font.pixelSize: 18; font.weight: Font.Medium
                     }
-                    Text {
+                    Label {
                         text: (Compositor.label || Quickshell.env("XDG_CURRENT_DESKTOP") || "") +(SysStats.uptime ? "  ·  " + SysStats.uptimeText : "")
                         color: Theme.muted
-                        font.pixelSize: 12; font.bold: true
+                        font.pixelSize: 12; font.weight: Font.Medium
                     }
                 }
                 Row {
@@ -232,13 +231,13 @@ Overlay {
                                 || Quickshell.iconPath("application-x-executable")
                             MouseArea { anchors.fill: parent; onClicked: Audio.toggleAppMute(app.modelData) }
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 84
                             elide: Text.ElideRight
                             text: app.modelData.name
                             color: Theme.text
-                            font.pixelSize: 13; font.bold: true
+                            font.pixelSize: 13; font.weight: Font.Medium
                         }
                         LevelSlider {
                             anchors.verticalCenter: parent.verticalCenter
@@ -248,13 +247,13 @@ Overlay {
                             step: Audio.stepSize
                             onMoved: v => Audio.setAppVolume(app.modelData, v)
                         }
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 52
                             horizontalAlignment: Text.AlignRight
                             text: app.muted ? "MUTE" : Math.round((app.audio?.volume ?? 0) * 100) + "%"
                             color: Theme.text
-                            font.pixelSize: 13; font.bold: true
+                            font.pixelSize: 13; font.weight: Font.Medium
                         }
                     }
                 }
@@ -312,11 +311,11 @@ Overlay {
                     spacing: 12
                     Item {
                         width: parent.width; height: 22
-                        Text {
+                        Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: devices.output ? "Output" : "Input"
                             color: Theme.text
-                            font.pixelSize: 15; font.bold: true
+                            font.pixelSize: 15; font.weight: Font.Medium
                         }
                         IconButton {
                             anchors { right: parent.right; verticalCenter: parent.verticalCenter }

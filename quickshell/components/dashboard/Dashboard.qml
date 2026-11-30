@@ -38,15 +38,15 @@ Overlay {
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 4
-                        Text {
+                        Label {
                             text: Account.name
                             color: Theme.text
-                            font.pixelSize: 20; font.bold: true
+                            font.pixelSize: 20; font.weight: Font.Medium
                         }
-                        Text {
+                        Label {
                             text: SysStats.host + (SysStats.uptime ? "  ·  " + SysStats.uptimeText : "")
                             color: Theme.muted
-                            font.pixelSize: 13; font.bold: true
+                            font.pixelSize: 13; font.weight: Font.Medium
                         }
                     }
                 }
@@ -58,17 +58,17 @@ Overlay {
                 fill: Theme.accent
                 Column {
                     anchors.centerIn: parent
-                    Text {
+                    Label {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Qt.formatDateTime(clock.date, "HH:mm")
                         color: Theme.accentText
-                        font.pixelSize: 60; font.bold: true
+                        font.pixelSize: 60; font.weight: Font.Medium
                     }
-                    Text {
+                    Label {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Qt.formatDateTime(clock.date, "dddd, d MMMM yyyy")
                         color: Theme.accentText
-                        font.pixelSize: 15; font.bold: true
+                        font.pixelSize: 15; font.weight: Font.Medium
                     }
                 }
             }
@@ -88,10 +88,10 @@ Overlay {
                     x: 16; y: 16
                     width: parent.width - 32
                     spacing: 12
-                    Text {
+                    Label {
                         text: "System"
                         color: Theme.text
-                        font.pixelSize: 18; font.bold: true
+                        font.pixelSize: 18; font.weight: Font.Medium
                     }
                     // Nerd Font: microchip f2db, memory efc5, hard-drive f0a0
                     StatBar { width: parent.width; label: "CPU"; glyph: 0xf2db; value: SysStats.cpu }

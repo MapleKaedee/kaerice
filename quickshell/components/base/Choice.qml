@@ -32,12 +32,12 @@ Card {
                 width: Math.max(46, label.implicitWidth + 24); height: row.height
                 radius: Math.max(0, Theme.radius - Theme.border)
                 color: modelData.color ?? (selected ? Theme.accent : area.containsMouse ? Theme.hover : "transparent")
-                Text {
+                Label {
                     id: label
                     anchors.centerIn: parent
                     text: cell.modelData.color && cell.selected ? "✓" : cell.modelData.label
                     color: cell.modelData.color ? Theme.textOn(cell.modelData.color) : cell.selected ? Theme.accentText : Theme.text
-                    font.pixelSize: 13; font.bold: true
+                    font.pixelSize: 13; font.weight: Font.Medium
                 }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: root.picked(cell.modelData.value) }
             }
