@@ -31,7 +31,7 @@
       "quickshell/**"
       "tests/**"
       "systemd/**"
-      "wallpapers/**"
+      "Assets/wallpapers/**"
       "docs/**"
       "README.md"
       "CLAUDE.md"

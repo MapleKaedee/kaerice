@@ -5,11 +5,11 @@ import Quickshell.Io
 import QtQuick
 
 // Current wallpaper (saved in Quickshell's state dir, restored on start) and the images to choose from:
-// the repo's wallpapers/ folder and ~/Pictures/Wallpapers (downloads from Wallhaven).
+// the repo's Assets/wallpapers/ folder and ~/Pictures/Wallpapers (downloads from Wallhaven).
 // shellDir is the quickshell/ symlink, so ".." is the repo.
 Singleton {
     id: root
-    readonly property string dir: Quickshell.shellDir + "/../wallpapers"
+    readonly property string dir: Quickshell.shellDir + "/../Assets/wallpapers"
     readonly property string downloads: Quickshell.env("HOME") + "/Pictures/Wallpapers"
     readonly property string fallback: dir + "/wallhaven-gwq1w3_1920x1080.png"
     property string source: ""

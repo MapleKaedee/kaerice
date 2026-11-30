@@ -91,7 +91,9 @@ quickshell/
   scripts/     shell helpers
 greeter/       the login screen's Mango config and start script
 settings/      your settings.json (not in git): only values that differ from the defaults
-wallpapers/    images for the picker
+Assets/
+  wallpapers/  images for the picker
+  cursors/     your cursor downloads (not in git)
 tests/         logic tests: QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
 core/          kaericed (Rust): sends state to the shell over a Unix socket, one JSON line each
 systemd/       kaericed unit, XDG autostart drop-in (Settings, Applications)

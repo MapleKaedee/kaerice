@@ -80,7 +80,7 @@ FocusScope {
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         elide: Text.ElideMiddle
         text: root.armed ? "Press Del or the button again to move it to the Trash"
-            : Wallpaper.error || (Wallpaper.images.length === 0 ? "No images in wallpapers/ or ~/Pictures/Wallpapers" : Wallpaper.base(grid.selectedPath))
+            : Wallpaper.error || (Wallpaper.images.length === 0 ? "No images in Assets/wallpapers/ or ~/Pictures/Wallpapers" : Wallpaper.base(grid.selectedPath))
         color: Theme.muted
         font.pixelSize: 13; font.bold: true
     }

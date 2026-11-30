@@ -15,8 +15,6 @@ TODO.md
 # agent skills: local, like CLAUDE.md
 /.claude/
 # downloaded cursor packs
-/cursors/
+/Assets/cursors/
 BUG.md
-/.delta/
 SOP.md
-/.openidea/
