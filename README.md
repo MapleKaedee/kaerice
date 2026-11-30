@@ -1,6 +1,6 @@
 # kaerice
 
-Mango and Hyprland rice. Neo-brutal style: flat cards, thick borders, hard shadows.
+Mango rice. Neo-brutal style: flat cards, thick borders, hard shadows.
 
 ## Install
 
@@ -8,11 +8,11 @@ Mango and Hyprland rice. Neo-brutal style: flat cards, thick borders, hard shado
 ./install.sh
 ```
 
-Links `hypr/`, `mango/`, `quickshell/` (as `quickshell/kaerice`), `settings/` (as `kaerice`), the `kaericed` unit and the
-XDG autostart drop-in of both session targets into `~/.config`; existing files move to `*.pre-kaerice`. QML changes are live at
+Links `mango/`, `quickshell/` (as `quickshell/kaerice`), `settings/` (as `kaerice`), the `kaericed` unit and the XDG
+autostart drop-in of `mango-session.target` into `~/.config`; existing files move to `*.pre-kaerice`. QML changes are live at
 once; run it again after a `git pull` for the daemon.
 
-Needs: `mangowm` or `hyprland`, `quickshell`, `ttf-jetbrains-mono-nerd`, `cava`, `cliphist`, `accountsservice`, `zenity`, `curl`,
+Needs: `mangowm`, `quickshell`, `ttf-jetbrains-mono-nerd`, `cava`, `cliphist`, `accountsservice`, `zenity`, `curl`,
 `wl-clipboard`, `grim`, `slurp`, `jq`, `libarchive`, `xdg-utils`, `wlr-randr`, iwd + systemd-networkd. Optional: `xorg-xsetroot`.
 
 `nix` builds the daemon `kaericed` (`core/`, see [env.md](env.md)). Without it, network, Wi-Fi, brightness, system usage and
@@ -42,8 +42,7 @@ Restart the shell: `pkill -9 -x "qs|quickshell"; env MALLOC_CONF=narenas:1 qs -c
 | `Print` / `CTRL+Print` / `ALT+Print` | Screenshot region / screen / window into the editor |
 | Volume, brightness, media, Caps/Num Lock | OSD and player control (`CTRL`+volume = player volume) |
 
-Hyprland only: `SUPER+W`, `SUPER+Home` / `SUPER+End`, `SUPER+.` and live previews (Mango shows app icons). On Mango a very quick
-`ALT+Tab` can leave the switcher open: tap `ALT` or press `Enter`.
+A very quick `ALT+Tab` can leave the switcher open: tap `ALT` or press `Enter`.
 
 Bar: click network (Wi-Fi), bell (notifications), clock (calendar), distro logo (control center); scroll volume and brightness.
 Every action is also an IPC call: `qs -c kaerice ipc show`.
@@ -56,7 +55,7 @@ Change it in Settings, Power.
 If the lock refuses a correct password:
 1. Switch to a TTY (`CTRL+ALT+F3`) and log in.
 2. Run `faillock --user $USER --reset` (3 wrong passwords lock the account for 10 min), go back (`CTRL+ALT+F1` or `F2`), try again.
-3. Still stuck: `rm ~/.local/state/quickshell/by-shell/*/locked`, then `pkill -x mango` or `pkill -x Hyprland` (open windows are lost).
+3. Still stuck: `rm ~/.local/state/quickshell/by-shell/*/locked`, then `pkill -x mango` (open windows are lost).
 
 ## Login screen
 
@@ -81,7 +80,6 @@ archive. Nothing in it is run. Open apps change when opened again; games, root a
 ## Layout
 
 ```
-hypr/          Hyprland config (Lua)
 mango/         Mango config (check: mango -c ~/.config/mango/config.conf -p)
 quickshell/
   shell.qml    root: places every surface

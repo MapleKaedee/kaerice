@@ -67,7 +67,7 @@ Column {
         }
     }
 
-    SettingRow { label: "Autostart"; hint: "Commands that run at login, in Mango and Hyprland" }
+    SettingRow { label: "Autostart"; hint: "Commands that run at login" }
     Text {
         visible: root.entries.length === 0
         text: "None"

@@ -1,11 +1,10 @@
 .pragma library
 
-// env: { desktop: XDG_CURRENT_DESKTOP, mango: MANGO_INSTANCE_SIGNATURE, hyprland: HYPRLAND_INSTANCE_SIGNATURE }.
+// env: { desktop: XDG_CURRENT_DESKTOP, mango: MANGO_INSTANCE_SIGNATURE }.
 // The desktop name comes first: the systemd environment keeps the signature of a session that already ended.
 function detect(env) {
-    const names = (env.desktop || "").toLowerCase().split(":");
-    for (const n of names) if (n === "mango" || n === "hyprland") return n;
-    return env.mango ? "mango" : env.hyprland ? "hyprland" : "";
+    if (env.desktop) return env.desktop.toLowerCase().split(":").includes("mango") ? "mango" : "";
+    return env.mango ? "mango" : "";
 }
 
 // Settings > Display: a saved monitor is matched by make/model/serial (null = by port instead): when another one has
@@ -27,16 +26,4 @@ function mangoMonitorRules(entries) {
         lines.push(`monitor_rule=${match},${mode}x:${e.x},y:${e.y},scale:${e.scale},vrr:${e.vrr ? 1 : 0}`);
     }
     return lines.join("\n") + "\n";
-}
-
-// port: hypr/conf/outputs.lua adds what the page does not set (bitdepth, color management) by the port name
-function hyprlandMonitorRules(entries) {
-    const rows = entries.map(e => {
-        const parts = monitorMatch(e, entries);
-        const output = parts ? "desc:" + parts.map(p => p[1]).join(" ") : e.name;
-        return `    { port = ${JSON.stringify(e.name)}, output = ${JSON.stringify(output)}, `
-            + `mode = "${e.refresh ? `${e.width}x${e.height}@${e.refresh.toFixed(3)}` : "preferred"}", position = "${e.x}x${e.y}", `
-            + `scale = ${e.scale}, vrr = ${e.vrr ? 1 : 0} },`;
-    });
-    return ["-- Written by kaerice Settings > Display; edits are overwritten.", "return {"].concat(rows, ["}"]).join("\n") + "\n";
 }

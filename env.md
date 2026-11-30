@@ -33,9 +33,9 @@ Cargo manages the Rust libraries and `core/Cargo.lock` pins them. `flake.lock` p
 
 ## Formatter and hooks
 
-treefmt uses rustfmt (edition 2024), taplo, nixfmt, prettier (`env.md`), and shfmt. Older files (`hypr/`, `quickshell/`,
-`tests/`, `systemd/`, `docs/`, `README.md`, `install.sh`) are excluded. Entering the devshell installs the pre-commit hook:
-treefmt and a conflict marker check.
+treefmt uses rustfmt (edition 2024), taplo, nixfmt, prettier (`env.md`), and shfmt. Older files (`quickshell/`, `tests/`,
+`systemd/`, `docs/`, `README.md`, `install.sh`) are excluded. Entering the devshell installs the pre-commit hook: treefmt
+and a conflict marker check.
 
 ## Updating dependencies
 

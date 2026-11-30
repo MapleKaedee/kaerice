@@ -17,7 +17,7 @@ case $mode in
     region) geom=$(slurp) || exit 0 ;; # Esc in slurp: no screenshot
     window) case $XDG_CURRENT_DESKTOP in
         mango* | *:mango*) geom=$(mmsg get focusing-client | jq -r '"\(.x),\(.y) \(.width)x\(.height)"') ;;
-        *) geom=$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"') ;;
+        *) geom= ;; # another compositor: the whole output
     esac ;;
     *) geom= ;;
 esac

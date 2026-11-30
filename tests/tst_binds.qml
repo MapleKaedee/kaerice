@@ -30,11 +30,4 @@ TestCase {
         compare(r[1].combo, ["SUPER", "LMB"]);
         compare(r[2].action, "viewtoright_have_client");
     }
-
-    // the Alt release bind: Hyprland adds the key's own modifier
-    function test_hyprland_unchanged() {
-        const r = Binds.hyprland(JSON.stringify([{ modmask: 72, key: "Alt_L", description: "Shell: switch", dispatcher: "x" }]));
-        compare(r[0].combo, ["SUPER", "Left Alt"]);
-        compare(r[0].group, "Shell");
-    }
 }

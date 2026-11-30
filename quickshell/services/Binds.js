@@ -1,7 +1,7 @@
 .pragma library
 
 // Keybinds of the compositor for the cheat sheet -> [{ group, action, combo: [key, ...] }]. The description is
-// "Group: action": the hl.bind description on Hyprland, the comment line right above the bind on Mango.
+// "Group: action": the comment line right above the bind.
 
 const keyNames = {
     left: "←", right: "→", up: "↑", down: "↓", Return: "Enter", space: "Space", semicolon: ";", slash: "/", comma: ",",
@@ -24,14 +24,6 @@ function row(desc, mods, key, shown) {
     // a bind on a modifier key carries that modifier too (Alt_L: ALT)
     const combo = modOrder.filter(m => mods.includes(m) && !key.toUpperCase().startsWith(m)).concat([shown]);
     return { group: i > 0 ? desc.slice(0, i) : "Other", action: i > 0 ? desc.slice(i + 2) : desc, combo: combo };
-}
-
-// `hyprctl binds -j`
-function hyprland(json) {
-    const mods = [[64, "SUPER"], [4, "CTRL"], [8, "ALT"], [1, "SHIFT"]];
-    // binds without a description fall back to the dispatcher name, e.g. HL.Dispatcher(focus) -> focus
-    return JSON.parse(json).map(b => row(b.description || b.dispatcher.replace(/^HL\.Dispatcher\((.*)\)$/, "$1"),
-        mods.filter(m => b.modmask & m[0]).map(m => m[1]), b.key, keyName(b.key)));
 }
 
 // mango/conf/binds*.conf: bind[flags]=MODS,key,action,args, axisbind=MODS,direction,action,

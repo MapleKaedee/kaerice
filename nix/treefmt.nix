@@ -28,7 +28,6 @@
       "core/Cargo.lock"
       "core/target/**"
       # existing files keep their own style
-      "hypr/**"
       "quickshell/**"
       "tests/**"
       "systemd/**"

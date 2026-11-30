@@ -1,26 +1,10 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import qs.services
 
 // Every IPC entry point (the compositor's keybinds call these): qs -c kaerice ipc call <target> <function> [args]
 // List them with: qs -c kaerice ipc show
 Scope {
-    // Alt+Tab on Hyprland uses global shortcuts (hl.dsp.global("quickshell:<name>")), not `qs ipc`: they arrive in
-    // order and without spawning a process, so fast Tab presses are not lost. Mango has none: `switcher` below.
-    GlobalShortcut {
-        name: "switcherNext"
-        onPressed: Switcher.step(1)
-    }
-    GlobalShortcut {
-        name: "switcherPrev"
-        onPressed: Switcher.step(-1)
-    }
-    GlobalShortcut {
-        name: "switcherCommit" // a release bind on Alt: arrives as released; overview ignores it
-        onReleased: Switcher.released()
-    }
-
     IpcHandler {
         target: "switcher"
         function next(): void { Switcher.step(1); }

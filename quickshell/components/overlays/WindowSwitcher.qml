@@ -1,12 +1,11 @@
 import Quickshell
 import Quickshell.Widgets
-import Quickshell.Wayland
 import QtQuick
 import qs.config
 import qs.services
 import qs.components.base
 
-// Alt+Tab: live previews in most-recently-used order. Hold Alt, Tab / Shift+Tab to move,
+// Alt+Tab: windows in most-recently-used order. Hold Alt, Tab / Shift+Tab to move,
 // release Alt (or Enter, or click) to switch, Esc to cancel.
 // Overview (SUPER+Tab): every window, by workspace, in a grid sized to fill the screen.
 // Arrows move, Enter or click focuses, Esc or SUPER+Tab closes.
@@ -88,20 +87,10 @@ Overlay {
                         radius: Theme.corner(4)
                         color: Theme.ink
 
-                        // shown until the preview has a frame (apps hidden off-screen may never send one)
                         IconImage {
                             anchors.centerIn: parent
-                            visible: !preview.hasContent
                             implicitSize: Math.min(64, frame.height / 2)
                             source: Quickshell.iconPath(card.entry?.icon ?? "", true) || Quickshell.iconPath("application-x-executable")
-                        }
-                        ScreencopyView {
-                            id: preview
-                            anchors.centerIn: parent
-                            width: implicitWidth; height: implicitHeight
-                            constraintSize: Qt.size(frame.width - 2 * Theme.border, frame.height - 2 * Theme.border)
-                            captureSource: root.visible && Compositor.windowPreviews ? card.modelData : null
-                            live: true
                         }
                     }
 

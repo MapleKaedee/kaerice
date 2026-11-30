@@ -9,9 +9,8 @@ Row {
 
     Repeater {
         // Mango lists all 9 tags, empty ones without shouldDisplay; named workspaces sort before numbers.
-        // The Hyprland scratchpad by name, not by id: named workspaces are negative too.
         model: WindowManager.windowsets
-            .filter(w => w.shouldDisplay && !w.name.startsWith("special:"))
+            .filter(w => w.shouldDisplay)
             .sort((a, b) => (parseInt(a.name) || 0) - (parseInt(b.name) || 0))
 
         Card {
