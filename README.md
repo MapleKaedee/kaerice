@@ -1,6 +1,19 @@
 # kaerice
 
-Mango rice. Neo-brutal style: flat cards, thick borders, hard shadows.
+Mango rice. Flat pastel style: soft cards with a thin warm-charcoal border, no shadows, one pastel color per function.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="Assets/screenshots/desktop.webp" alt="Desktop with the bar"></td>
+    <td><img src="Assets/screenshots/control-center.webp" alt="Control center"></td>
+  </tr>
+  <tr>
+    <td><img src="Assets/screenshots/dashboard.webp" alt="Dashboard"></td>
+    <td><img src="Assets/screenshots/settings.webp" alt="Settings, Theme page"></td>
+  </tr>
+</table>
 
 ## Install
 
@@ -8,12 +21,46 @@ Mango rice. Neo-brutal style: flat cards, thick borders, hard shadows.
 ./install.sh
 ```
 
-Links `mango/`, `quickshell/` (as `quickshell/kaerice`), `settings/` (as `kaerice`), the `kaericed` unit and the XDG
-autostart drop-in of `mango-session.target` into `~/.config`; existing files move to `*.pre-kaerice`. QML changes are live at
-once; run it again after a `git pull` for the daemon.
+It makes these links. A real file already at a link moves to `<link>.pre-kaerice` first.
 
-Needs: `mangowm`, `quickshell`, `ttf-jetbrains-mono-nerd`, `cava`, `cliphist`, `accountsservice`, `zenity`, `curl`,
-`wl-clipboard`, `grim`, `slurp`, `jq`, `libarchive`, `xdg-utils`, `wlr-randr`, iwd + systemd-networkd. Optional: `xorg-xsetroot`.
+| In the repo | Link | Note |
+| --- | --- | --- |
+| `mango/` | `~/.config/mango` | |
+| `quickshell/` | `~/.config/quickshell/kaerice` | QML changes are live at once |
+| `settings/` | `~/.config/kaerice` | the folder: an atomic write could replace a linked file |
+| `systemd/kaericed.service` | `~/.config/systemd/user/kaericed.service` | |
+| `systemd/autostart.conf` | `~/.config/systemd/user/mango-session.target.d/autostart.conf` | XDG autostart on `mango-session.target` |
+| `kaericed`, built by Nix | `~/.local/state/kaerice/core` | run `./install.sh` again after a `git pull` |
+
+Needs:
+
+- `mangowm`, `quickshell`
+- `maplemono-nf-unhinted` (AUR): the font for all text and icons
+- `noto-fonts-emoji`: the emoji picker
+- `pipewire`, `wireplumber`: audio (`wpctl`)
+- `upower`: battery
+- `polkit`: the password dialog
+- `accountsservice`: name and avatar
+- `libnotify`: battery and screenshot notices (`notify-send`)
+- `cava`: the audio visualizer
+- `cliphist`, `wl-clipboard`: clipboard history
+- `grim`, `slurp`: screenshots
+- `kitty`: the terminal of the keybinds and of the password change
+- `zenity`: file pickers (avatar, cursor)
+- `curl`: Wallhaven
+- `jq`: screenshots, compositor data
+- `libarchive`: cursor install (`bsdtar`)
+- `xdg-utils`: default apps (`xdg-mime`)
+- `wlr-randr`: Settings, Display
+- iwd + systemd-networkd: the network, through `kaericed`
+- `nix`: builds `kaericed`
+
+Optional:
+
+- `bluez`: the Bluetooth tile
+- `adw-gtk-theme`: the Dark toggle for GTK3 apps
+- `greetd`, `greetd-agreety`, `rsync`: the login screen (`install-greeter.sh`)
+- `xorg-xsetroot`: the cursor on the X root window
 
 `nix` builds the daemon `kaericed` (`core/`, see [env.md](env.md)). Without it, network, Wi-Fi, brightness, system usage and
 the cursor show `N/A`, `--` or `Unavailable`; the rest works.
