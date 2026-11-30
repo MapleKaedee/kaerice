@@ -7,12 +7,14 @@ import qs.components.base
 Card {
     id: root
     width: Theme.bar(40) + offset; height: Theme.bar(38); offset: Theme.bar(Theme.shadow)
-    fill: Ui.controlCenter ? Theme.accent : Theme.face
+    radius: Theme.pill(height - offset)
+    fill: Theme.chipFill(Theme.accent)
+    line: Theme.chipLine(Theme.accent)
 
     Label {
         anchors.centerIn: parent
         text: String.fromCodePoint(SystemInfo.logo)
-        color: Ui.controlCenter ? Theme.accentText : Theme.text
+        color: Theme.chipText(Theme.accent)
         font.family: Theme.iconFont; font.pixelSize: Theme.bar(19)
     }
 

@@ -35,6 +35,8 @@ Overlay {
         width: 560
         height: col.implicitHeight + 24 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the card
 
@@ -48,6 +50,8 @@ Overlay {
                 width: parent.width
                 height: 50
                 offset: Theme.depth(3)
+                fill: Theme.off
+                radius: Theme.corner(10)
 
                 TextInput {
                     id: search
@@ -92,10 +96,10 @@ Overlay {
                     readonly property bool current: GridView.isCurrentItem
                     width: grid.cellWidth - 4
                     height: grid.cellHeight - 4
-                    radius: Theme.corner(6)
-                    color: current ? Theme.accent : "transparent"
+                    radius: Theme.corner(8)
+                    color: current ? Theme.chipFill(Theme.selection) : "transparent"
                     border.width: current ? Theme.border : 0
-                    border.color: Theme.line
+                    border.color: Theme.chipLine(Theme.selection)
 
                     Label {
                         anchors.centerIn: parent

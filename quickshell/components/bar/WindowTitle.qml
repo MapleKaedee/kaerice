@@ -1,11 +1,13 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+import qs.config
 import qs.components.base
 
 // Focused window title (falls back to its app id). Browsers show only their app name,
 // not the tab title. Hidden on an empty workspace.
 TextCard {
+    tint: Theme.babyBlue
     readonly property var window: ToplevelManager.activeToplevel
     readonly property string appId: window?.appId ?? ""
     // reading applications re-runs the lookup once the async desktop-entry scan fills it

@@ -125,7 +125,7 @@ Item {
             }
             Label {
                 text: Wallhaven.keyError || "From wallhaven.cc/settings/account. Adds Sketchy and NSFW. It stays on this computer."
-                color: Wallhaven.keyError ? Theme.highlight : Theme.muted
+                color: Wallhaven.keyError ? Theme.tint(Theme.danger) : Theme.muted
                 font.pixelSize: 13; font.weight: Font.Medium
             }
         }
@@ -251,7 +251,7 @@ Item {
         readonly property var item: grid.currentItem
         text: Wallhaven.error || (Wallhaven.loading ? "Loading…" : !item ? "No results"
             : [(item.index + 1) + " of " + Wallhaven.total, item.resolution, (item.size / 1048576).toFixed(1) + " MB", item.category, item.purity].join("  ·  "))
-        color: Wallhaven.error ? Theme.highlight : Theme.muted
+        color: Wallhaven.error ? Theme.tint(Theme.danger) : Theme.muted
         font.pixelSize: 13; font.weight: Font.Medium
     }
 }

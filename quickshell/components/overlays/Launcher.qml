@@ -46,6 +46,8 @@ Overlay {
         width: 560
         height: col.implicitHeight + 24 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the card
 
@@ -59,6 +61,8 @@ Overlay {
                 width: parent.width
                 height: 50
                 offset: Theme.depth(3)
+                fill: Theme.off
+                radius: Theme.corner(10)
 
                 TextInput {
                     id: search
@@ -100,10 +104,10 @@ Overlay {
                     readonly property bool current: ListView.isCurrentItem
                     width: list.width
                     height: 46
-                    radius: Theme.corner(6)
-                    color: current ? Theme.accent : "transparent"
+                    radius: Theme.corner(8)
+                    color: current ? Theme.chipFill(Theme.selection) : "transparent"
                     border.width: current ? Theme.border : 0
-                    border.color: Theme.line
+                    border.color: Theme.chipLine(Theme.selection)
 
                     Row {
                         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
@@ -117,7 +121,7 @@ Overlay {
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: row.modelData.name
-                            color: row.current ? Theme.accentText : Theme.text
+                            color: row.current ? Theme.chipText(Theme.selection) : Theme.text
                             font.pixelSize: 15; font.weight: Font.Medium
                         }
                     }

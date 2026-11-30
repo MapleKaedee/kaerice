@@ -18,6 +18,8 @@ Overlay {
         width: cal.implicitWidth + 24 + offset
         height: cal.implicitHeight + 24 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the panel
 

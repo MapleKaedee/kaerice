@@ -8,9 +8,11 @@ Canvas {
     property real max: 1
     property int slots: 60 // TaskManagerState HISTORY
     property color color: Theme.accent
+    readonly property bool dark: Theme.dark
 
     onValuesChanged: requestPaint()
     onColorChanged: requestPaint()
+    onDarkChanged: requestPaint()
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()
 
@@ -27,13 +29,14 @@ Canvas {
         ctx.moveTo(x(0), y(values[0]));
         for (let i = 1; i < n; i++)
             ctx.lineTo(x(i), y(values[i]));
-        ctx.strokeStyle = root.color;
+        // light: an ink line over a solid pastel area (a pastel line is too faint there); dark: a pastel line over a faint area
+        ctx.strokeStyle = Theme.chipText(root.color);
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.lineTo(x(n - 1), height);
         ctx.lineTo(x(0), height);
         ctx.closePath();
-        ctx.globalAlpha = 0.25;
+        ctx.globalAlpha = root.dark ? 0.25 : 1;
         ctx.fillStyle = root.color;
         ctx.fill();
     }

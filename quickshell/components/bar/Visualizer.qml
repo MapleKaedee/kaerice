@@ -19,7 +19,7 @@ Row {
             height: (Cava.bars[index] ?? 0) / 100 * root.maxHeight
             visible: height > 2
             radius: Theme.corner(2)
-            color: Theme.accent
+            color: Theme.audio
             border.width: Theme.stroke(2); border.color: Theme.line
             Behavior on height { NumberAnimation { duration: 60 } }
         }

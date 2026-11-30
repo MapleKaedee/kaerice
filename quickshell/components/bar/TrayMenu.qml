@@ -45,6 +45,8 @@ Overlay {
         width: 280
         height: col.implicitHeight + 16 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the menu
 
@@ -57,7 +59,7 @@ Overlay {
                 visible: root.path.length > 0
                 width: parent.width; height: 36
                 radius: Theme.corner(6)
-                color: backArea.containsMouse ? Theme.hover : "transparent"
+                color: backArea.containsMouse ? Theme.face : "transparent" // hover on a panel
                 Label {
                     anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                     verticalAlignment: Text.AlignVCenter
@@ -94,11 +96,12 @@ Overlay {
                     readonly property bool separator: modelData?.isSeparator ?? false
                     readonly property bool usable: !separator && (modelData?.enabled ?? false)
                     readonly property bool current: usable && ListView.isCurrentItem
-                    readonly property color fg: !usable ? Theme.muted : current ? Theme.accentText : Theme.text
+                    readonly property color fg: !usable ? Theme.muted : current ? Theme.chipText(Theme.selection) : Theme.text
                     readonly property bool checkable: (modelData?.buttonType ?? QsMenuButtonType.None) !== QsMenuButtonType.None
                     width: list.width; height: separator ? 13 : 36
-                    radius: Theme.corner(6)
-                    color: current ? Theme.accent : "transparent"
+                    radius: Theme.corner(8)
+                    color: current ? Theme.chipFill(Theme.selection) : "transparent"
+                    border.width: current ? Theme.border : 0; border.color: Theme.chipLine(Theme.selection)
 
                     Rectangle {
                         visible: row.separator

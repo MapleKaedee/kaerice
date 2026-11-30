@@ -5,7 +5,7 @@ import qs.services
 import qs.components.base
 
 // Screenshot editor, opened right after a capture (scripts/screenshot.sh).
-// Tools: arrow, marker, crop. Colors: accent / ink / paper. Shapes get the hard ink shadow of the cards.
+// Tools: arrow, marker, crop. Colors: marker red / ink / paper. Shapes get the hard ink shadow of the cards.
 // Save (Enter / Ctrl+S): one file in ~/Pictures/Screenshots + clipboard. Copy (Ctrl+C): clipboard only.
 // Esc / x: discard. Ctrl+Z undoes; A / M / C pick a tool.
 Overlay {
@@ -17,7 +17,7 @@ Overlay {
     onDismissed: Screenshot.discard()
 
     property string tool: "arrow"           // "arrow" | "marker" | "crop"
-    property string ink: Theme.accent       // stroke color for new shapes
+    property string ink: Theme.marker       // stroke color for new shapes
     property var shapes: []                 // { tool, color, points: [{ x, y }] } in image pixels
     property var history: []                // undo stack: "shape", or the crop rect before a crop
     property var current: null              // shape being drawn
@@ -115,12 +115,13 @@ Overlay {
         property bool active
         signal clicked()
         width: 46; height: 42; offset: Theme.depth(3)
-        fill: active ? Theme.accent : Theme.face
+        fill: active ? Theme.chipFill(Theme.accent) : Theme.face
+        line: active ? Theme.chipLine(Theme.accent) : Theme.line
         opacity: enabled ? 1 : 0.4
         Label {
             anchors.centerIn: parent
             text: String.fromCodePoint(btn.glyph)
-            color: btn.active ? Theme.accentText : Theme.text
+            color: btn.active ? Theme.chipText(Theme.accent) : Theme.text
             font.family: Theme.iconFont; font.pixelSize: 18
         }
         MouseArea { anchors.fill: parent; onClicked: btn.clicked() }
@@ -155,7 +156,7 @@ Overlay {
             ToolButton { anchors.verticalCenter: parent.verticalCenter; glyph: 0xf1fc; active: root.tool === "marker"; onClicked: root.tool = "marker" }
             ToolButton { anchors.verticalCenter: parent.verticalCenter; glyph: 0xf125; active: root.tool === "crop"; onClicked: root.tool = "crop" }
             Divider { anchors.verticalCenter: parent.verticalCenter }
-            Swatch { anchors.verticalCenter: parent.verticalCenter; color: Theme.accent }
+            Swatch { anchors.verticalCenter: parent.verticalCenter; color: Theme.marker }
             Swatch { anchors.verticalCenter: parent.verticalCenter; color: Theme.ink }
             Swatch { anchors.verticalCenter: parent.verticalCenter; color: Theme.paper }
             Divider { anchors.verticalCenter: parent.verticalCenter }
@@ -233,7 +234,7 @@ Overlay {
                 id: selection
                 visible: false
                 color: "transparent"
-                border.width: Theme.stroke(3); border.color: Theme.accent
+                border.width: Theme.stroke(3); border.color: Theme.marker
             }
 
             MouseArea {

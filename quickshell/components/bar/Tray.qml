@@ -15,6 +15,9 @@ Card {
     visible: SystemTray.items.values.some(i => i.status !== Status.Passive)
     width: row.implicitWidth + Theme.bar(20) + offset
     height: Theme.bar(38); offset: Theme.bar(Theme.shadow)
+    radius: Theme.pill(height - offset)
+    fill: Theme.chipFill(Theme.lilac)
+    line: Theme.chipLine(Theme.lilac)
 
     TrayMenu { id: menu; screen: root.barWindow.screen }
 

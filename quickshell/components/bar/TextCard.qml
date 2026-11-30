@@ -2,15 +2,19 @@ import QtQuick
 import qs.config
 import qs.components.base
 
-// Bar card with an optional Nerd Font icon and one label; width follows the content.
+// Bar card with an optional Nerd Font icon and one label, in its tint; width follows the content.
 Card {
     id: root
     property alias text: label.text
     property string icon: ""
-    property color textColor: Theme.text
+    property color tint: Theme.accent
+    property color textColor: Theme.chipText(tint)
     property int maxTextWidth: 0 // 0 = no limit; longer text is elided
     width: row.width + Theme.bar(28) + offset
     height: Theme.bar(38); offset: Theme.bar(Theme.shadow)
+    radius: Theme.pill(height - offset)
+    fill: Theme.chipFill(tint)
+    line: Theme.chipLine(tint)
 
     Row {
         id: row

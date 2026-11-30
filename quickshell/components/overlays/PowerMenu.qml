@@ -88,14 +88,15 @@ Overlay {
                     width: 150
                     height: 150
                     offset: Theme.depth(selected ? 8 : 5)
-                    fill: selected ? Theme.accent : Theme.face
+                    fill: selected ? Theme.chipFill(Theme.danger) : Theme.face
+                    line: selected ? Theme.chipLine(Theme.danger) : Theme.line
 
                     Rectangle { // hold progress, filling up from the bottom
                         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Theme.border }
                         height: (parent.height - 2 * Theme.border) * root.progress
                         visible: root.holding === btn.index
                         radius: Math.max(0, Theme.radius - Theme.border)
-                        color: Qt.colorEqual(Theme.accentText, Theme.paper) ? Theme.ink : Theme.paper // the label stays readable
+                        color: Theme.off // shows on both fills, and the label stays readable over it
                     }
 
                     Column {
@@ -105,14 +106,14 @@ Overlay {
                         Label {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: String.fromCodePoint(btn.modelData.icon)
-                            color: btn.selected ? Theme.accentText : Theme.text
+                            color: btn.selected ? Theme.chipText(Theme.danger) : Theme.text
                             font.family: Theme.iconFont
                             font.pixelSize: 44
                         }
                         Label {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: btn.modelData.label
-                            color: btn.selected ? Theme.accentText : Theme.text
+                            color: btn.selected ? Theme.chipText(Theme.danger) : Theme.text
                             font.pixelSize: 20; font.weight: Font.Medium
                         }
                     }
@@ -152,7 +153,8 @@ Overlay {
             width: warn.implicitWidth + 40 + offset
             height: warn.implicitHeight + 28 + offset
             offset: Theme.depth(5)
-            fill: Theme.accent
+            fill: Theme.chipFill(Theme.danger)
+            line: Theme.chipLine(Theme.danger)
             Column {
                 id: warn
                 anchors.centerIn: parent
@@ -164,7 +166,7 @@ Overlay {
                         anchors.horizontalCenter: parent.horizontalCenter
                         // Nerd Font triangle-exclamation f071
                         text: String.fromCodePoint(0xf071) + "  " + modelData
-                        color: Theme.accentText
+                        color: Theme.chipText(Theme.danger)
                         font.pixelSize: 16; font.weight: Font.Medium
                     }
                 }

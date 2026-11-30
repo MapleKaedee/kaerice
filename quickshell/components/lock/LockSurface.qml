@@ -25,19 +25,20 @@ Item {
         Card {
             width: 380; height: 160
             offset: Theme.depth(8)
-            fill: Theme.accent
+            fill: Theme.chipFill(Theme.time)
+            line: Theme.chipLine(Theme.time)
             Column {
                 anchors.centerIn: parent
                 Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "HH:mm")
-                    color: Theme.accentText
+                    color: Theme.chipText(Theme.time)
                     font.pixelSize: 72; font.weight: Font.Medium
                 }
                 Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "dddd, d MMMM yyyy")
-                    color: Theme.accentText
+                    color: Theme.chipText(Theme.time)
                     font.pixelSize: 16; font.weight: Font.Medium
                 }
             }
@@ -86,7 +87,8 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Math.min(errText.implicitWidth + 32, 380) + offset
             height: errText.height + 20 + offset
-            fill: Theme.accent
+            fill: Theme.chipFill(Theme.danger)
+            line: Theme.chipLine(Theme.danger)
             Label {
                 id: errText
                 anchors.centerIn: parent
@@ -94,7 +96,7 @@ Item {
                 wrapMode: Text.Wrap
                 horizontalAlignment: Text.AlignHCenter
                 text: Lock.error
-                color: Theme.accentText
+                color: Theme.chipText(Theme.danger)
                 font.pixelSize: 14; font.weight: Font.Medium
             }
         }

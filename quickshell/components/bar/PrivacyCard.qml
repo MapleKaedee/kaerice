@@ -10,6 +10,5 @@ TextCard {
     icon: [Privacy.mic ? String.fromCodePoint(0xf130) : "", Privacy.video ? String.fromCodePoint(0xf03d) : ""].filter(g => g).join(" ")
     text: Privacy.apps.join(", ")
     maxTextWidth: 180
-    fill: Theme.accent
-    textColor: Theme.accentText
+    tint: Theme.danger
 }

@@ -70,18 +70,30 @@ Card {
                 topPadding: 4
                 // Nerd Font: backward-step f048, play f04b, pause f04c, forward-step f051
                 IconButton {
+                    anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: 20
                     text: String.fromCodePoint(0xf048)
                     enabled: root.player?.canGoPrevious ?? false
                     onClicked: Media.previous()
                 }
-                IconButton {
-                    font.pixelSize: 20
-                    text: String.fromCodePoint(Media.playing ? 0xf04c : 0xf04b)
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 34; height: 34
+                    radius: Theme.pill(height)
+                    color: Theme.accent
+                    border.width: Theme.border; border.color: Theme.line
                     enabled: root.player?.canTogglePlaying ?? false
-                    onClicked: Media.togglePlaying()
+                    opacity: enabled ? 1 : 0.4
+                    Label {
+                        anchors.centerIn: parent
+                        text: String.fromCodePoint(Media.playing ? 0xf04c : 0xf04b)
+                        color: Theme.textOn(Theme.accent)
+                        font.family: Theme.iconFont; font.pixelSize: 15
+                    }
+                    MouseArea { anchors.fill: parent; onClicked: Media.togglePlaying() }
                 }
                 IconButton {
+                    anchors.verticalCenter: parent.verticalCenter
                     font.pixelSize: 20
                     text: String.fromCodePoint(0xf051)
                     enabled: root.player?.canGoNext ?? false
@@ -99,14 +111,14 @@ Card {
                     width: parent.width - 84 - parent.spacing
                     height: 10
                     radius: Theme.corner(3)
-                    color: Theme.face
+                    color: Theme.off
                     border.width: Theme.stroke(2); border.color: Theme.line
                     Rectangle {
                         x: parent.border.width; y: x
                         height: parent.height - 2 * x
                         width: (parent.width - 2 * x) * Math.min(1, root.hasLength ? (root.player?.position ?? 0) / root.player.length : 0)
                         radius: Theme.corner(1)
-                        color: Theme.accent
+                        color: Theme.audio
                     }
                 }
                 Label {

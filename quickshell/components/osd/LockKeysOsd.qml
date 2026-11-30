@@ -24,11 +24,12 @@ PanelWindow {
 
     Card {
         id: card
-        readonly property color text: LockKeys.on ? Theme.accentText : Theme.text
+        readonly property color text: LockKeys.on ? Theme.chipText(Theme.accent) : Theme.text
         width: 240
         height: 64
         offset: Theme.depth(6)
-        fill: LockKeys.on ? Theme.accent : Theme.face
+        fill: LockKeys.on ? Theme.chipFill(Theme.accent) : Theme.face
+        line: LockKeys.on ? Theme.chipLine(Theme.accent) : Theme.line
 
         Row {
             anchors.centerIn: parent

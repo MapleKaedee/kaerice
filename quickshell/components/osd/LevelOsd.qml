@@ -29,6 +29,7 @@ PanelWindow {
         id: card
         width: 340
         height: 64
+        radius: Theme.pill(height - offset)
 
         Row {
             anchors { fill: parent; leftMargin: 16; rightMargin: 16 }
@@ -51,8 +52,8 @@ PanelWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - icon.width - value.width - 2 * parent.spacing
                 height: 18
-                radius: Theme.corner(4)
-                color: Theme.face
+                radius: Theme.pill(height)
+                color: Theme.off
                 border.width: Theme.border
                 border.color: Theme.line
 
@@ -61,8 +62,8 @@ PanelWindow {
                     y: Theme.border
                     height: parent.height - 2 * Theme.border
                     width: (parent.width - 2 * Theme.border) * (root.muted ? 0 : root.percent / 100)
-                    radius: Theme.corner(2)
-                    color: Theme.accent
+                    radius: Theme.pill(height)
+                    color: root.isVolume ? Theme.audio : Theme.brightness
                     Behavior on width { NumberAnimation { duration: 80 } }
                 }
             }

@@ -7,7 +7,8 @@ import qs.components.base
 TextCard {
     visible: Brightness.unavailable || Brightness.percent >= 0
     text: Brightness.unavailable ? "N/A" : Brightness.percent + "%"
-    textColor: Brightness.unavailable ? Theme.muted : Theme.text
+    tint: Theme.brightness
+    textColor: Brightness.unavailable ? Theme.muted : Theme.chipText(tint)
     icon: String.fromCodePoint(0xf185) // Nerd Font sun
 
     MouseArea {

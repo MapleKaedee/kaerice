@@ -255,7 +255,7 @@ Column {
         width: parent.width
         wrapMode: Text.Wrap
         text: root.error
-        color: Theme.highlight
+        color: Theme.tint(Theme.danger)
         font.pixelSize: 13; font.weight: Font.Medium
     }
     TextButton {

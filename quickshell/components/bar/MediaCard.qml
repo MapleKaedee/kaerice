@@ -9,6 +9,10 @@ Card {
     id: root
     width: row.implicitWidth + Theme.bar(28) + offset
     height: Theme.bar(38); offset: Theme.bar(Theme.shadow)
+    radius: Theme.pill(height - offset)
+    readonly property color tint: Theme.apricot
+    fill: Theme.chipFill(tint)
+    line: Theme.chipLine(tint)
     property int maxTextWidth: 260 // title width limit, set by the bar to fit the free space
 
     MouseArea { anchors.fill: parent; onClicked: Ui.dashboard = !Ui.dashboard }
@@ -22,7 +26,7 @@ Card {
             anchors.verticalCenter: parent.verticalCenter
             visible: !Media.active
             text: String.fromCodePoint(0xf001)
-            color: Theme.muted
+            color: Theme.chipText(root.tint)
             font.family: Theme.iconFont; font.pixelSize: Theme.bar(15)
         }
         // Nerd Font: backward-step f048, play f04b, pause f04c, forward-step f051
@@ -30,6 +34,7 @@ Card {
             anchors.verticalCenter: parent.verticalCenter
             visible: Media.active
             font.pixelSize: Theme.bar(15)
+            baseColor: Theme.chipText(root.tint)
             text: String.fromCodePoint(0xf048)
             enabled: Media.player?.canGoPrevious ?? false
             onClicked: Media.previous()
@@ -38,6 +43,7 @@ Card {
             anchors.verticalCenter: parent.verticalCenter
             visible: Media.active
             font.pixelSize: Theme.bar(15)
+            baseColor: Theme.chipText(root.tint)
             text: String.fromCodePoint(Media.playing ? 0xf04c : 0xf04b)
             enabled: Media.player?.canTogglePlaying ?? false
             onClicked: Media.togglePlaying()
@@ -46,6 +52,7 @@ Card {
             anchors.verticalCenter: parent.verticalCenter
             visible: Media.active
             font.pixelSize: Theme.bar(15)
+            baseColor: Theme.chipText(root.tint)
             text: String.fromCodePoint(0xf051)
             enabled: Media.player?.canGoNext ?? false
             onClicked: Media.next()
@@ -55,7 +62,7 @@ Card {
             width: Math.min(implicitWidth, root.maxTextWidth)
             elide: Text.ElideRight
             text: !Media.active ? "No media playing" : Media.artist ? Media.title + " - " + Media.artist : Media.title
-            color: Media.playing ? Theme.text : Theme.muted
+            color: Media.playing ? Theme.chipText(root.tint) : Theme.muted
             font.pixelSize: Theme.bar(14); font.weight: Font.Medium
         }
     }

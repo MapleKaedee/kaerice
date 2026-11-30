@@ -55,19 +55,20 @@ Overlay {
             // clock
             Card {
                 width: root.colWidth; height: 130
-                fill: Theme.accent
+                fill: Theme.chipFill(Theme.time)
+                line: Theme.chipLine(Theme.time)
                 Column {
                     anchors.centerIn: parent
                     Label {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Qt.formatDateTime(clock.date, "HH:mm")
-                        color: Theme.accentText
+                        color: Theme.chipText(Theme.time)
                         font.pixelSize: 60; font.weight: Font.Medium
                     }
                     Label {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Qt.formatDateTime(clock.date, "dddd, d MMMM yyyy")
-                        color: Theme.accentText
+                        color: Theme.chipText(Theme.time)
                         font.pixelSize: 15; font.weight: Font.Medium
                     }
                 }
@@ -94,12 +95,12 @@ Overlay {
                         font.pixelSize: 18; font.weight: Font.Medium
                     }
                     // Nerd Font: microchip f2db, memory efc5, hard-drive f0a0
-                    StatBar { width: parent.width; label: "CPU"; glyph: 0xf2db; value: SysStats.cpu }
+                    StatBar { width: parent.width; label: "CPU"; glyph: 0xf2db; tint: Theme.red; value: SysStats.cpu }
                     StatBar {
-                        width: parent.width; label: "RAM"; glyph: 0xefc5; value: SysStats.mem
+                        width: parent.width; label: "RAM"; glyph: 0xefc5; tint: Theme.aqua; value: SysStats.mem
                         detail: SysStats.mem < 0 ? "--" : SysStats.memUsedGb.toFixed(1) + " / " + SysStats.memTotalGb.toFixed(0) + " GB"
                     }
-                    StatBar { width: parent.width; label: "Disk"; glyph: 0xf0a0; value: SysStats.disk }
+                    StatBar { width: parent.width; label: "Disk"; glyph: 0xf0a0; tint: Theme.periwinkle; value: SysStats.disk }
                 }
                 MouseArea {
                     anchors.fill: parent

@@ -35,19 +35,20 @@ Item {
         Card {
             width: 380; height: 160
             offset: Theme.depth(8)
-            fill: Theme.accent
+            fill: Theme.chipFill(Theme.time)
+            line: Theme.chipLine(Theme.time)
             Column {
                 anchors.centerIn: parent
                 Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "HH:mm")
-                    color: Theme.accentText
+                    color: Theme.chipText(Theme.time)
                     font.pixelSize: 72; font.weight: Font.Medium
                 }
                 Label {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "dddd, d MMMM yyyy")
-                    color: Theme.accentText
+                    color: Theme.chipText(Theme.time)
                     font.pixelSize: 16; font.weight: Font.Medium
                 }
             }
@@ -63,8 +64,8 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 44; height: 44
                     radius: Theme.radius
-                    color: Theme.accent
-                    border.width: Theme.border; border.color: Theme.line
+                    color: Theme.chipFill(Theme.lilac)
+                    border.width: Theme.border; border.color: Theme.chipLine(Theme.lilac)
                     Image {
                         id: face
                         anchors.fill: parent
@@ -76,7 +77,7 @@ Item {
                         anchors.centerIn: parent
                         visible: face.status !== Image.Ready
                         text: (Greeter.user?.name ?? "?").charAt(0).toUpperCase()
-                        color: Theme.accentText
+                        color: Theme.chipText(Theme.lilac)
                         font.pixelSize: 20; font.weight: Font.Medium
                     }
                 }
@@ -185,14 +186,15 @@ Item {
                             required property int index
                             readonly property bool current: index === Greeter.sessionIndex
                             width: list.width; height: 40
-                            radius: Theme.corner(6)
-                            color: current ? Theme.accent : row.containsMouse ? Theme.hover : "transparent"
+                            radius: Theme.corner(8)
+                            color: current ? Theme.chipFill(Theme.selection) : row.containsMouse ? Theme.hover : "transparent"
+                            border.width: current ? Theme.border : 0; border.color: Theme.chipLine(Theme.selection)
                             Label {
                                 anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12; rightMargin: 12 }
                                 text: modelData.name
                                 textFormat: Text.PlainText
                                 elide: Text.ElideRight
-                                color: current ? Theme.accentText : Theme.text
+                                color: current ? Theme.chipText(Theme.selection) : Theme.text
                                 font.pixelSize: 16; font.weight: Font.Medium
                             }
                             MouseArea {
@@ -213,7 +215,8 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Math.min(errText.implicitWidth + 32, 380) + offset
             height: errText.height + 20 + offset
-            fill: Theme.accent
+            fill: Theme.chipFill(Theme.danger)
+            line: Theme.chipLine(Theme.danger)
             Label {
                 id: errText
                 anchors.centerIn: parent
@@ -222,7 +225,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: problem
                 textFormat: Text.PlainText
-                color: Theme.accentText
+                color: Theme.chipText(Theme.danger)
                 font.pixelSize: 14; font.weight: Font.Medium
             }
         }

@@ -26,6 +26,8 @@ Overlay {
         width: 680
         height: 500
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the card
 
@@ -68,6 +70,8 @@ Overlay {
                 width: parent.width
                 height: 380
                 offset: Theme.depth(3)
+                fill: Theme.chipFill(Theme.butter) // a sticky note; outlined in dark, where a big pastel block glows
+                line: Theme.chipLine(Theme.butter)
 
                 Flickable {
                     id: flick
@@ -88,7 +92,7 @@ Overlay {
                         width: flick.width
                         wrapMode: TextEdit.Wrap
                         selectByMouse: true
-                        color: Theme.text
+                        color: Theme.chipText(Theme.butter)
                         selectionColor: Theme.accent
                         selectedTextColor: Theme.accentText
                         font.pixelSize: 16

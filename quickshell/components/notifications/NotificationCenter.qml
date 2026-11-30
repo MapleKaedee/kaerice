@@ -15,6 +15,8 @@ Overlay {
         width: 400
         height: col.implicitHeight + 24 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the panel
 
@@ -42,11 +44,12 @@ Overlay {
 
                     Card {
                         width: 38; height: 36; offset: Theme.depth(3)
-                        fill: Notifs.dnd ? Theme.accent : Theme.face
+                        fill: Notifs.dnd ? Theme.chipFill(Theme.accent) : Theme.face
+            line: Notifs.dnd ? Theme.chipLine(Theme.accent) : Theme.line
                         Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(Notifs.dnd ? 0xf1f6 : 0xf0f3) // bell-slash / bell
-                            color: Notifs.dnd ? Theme.accentText : Theme.text
+                            color: Notifs.dnd ? Theme.chipText(Theme.accent) : Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
                         MouseArea { anchors.fill: parent; onClicked: Notifs.dnd = !Notifs.dnd }

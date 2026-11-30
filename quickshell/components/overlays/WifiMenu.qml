@@ -35,6 +35,8 @@ Overlay {
         width: 380
         height: col.implicitHeight + 24 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the menu
 
@@ -74,11 +76,12 @@ Overlay {
                     Card {
                         visible: Wifi.device !== ""
                         width: 38; height: 36; offset: Theme.depth(3)
-                        fill: Wifi.powered ? Theme.accent : Theme.face
+                        fill: Wifi.powered ? Theme.chipFill(Theme.network) : Theme.face
+                        line: Wifi.powered ? Theme.chipLine(Theme.network) : Theme.line
                         Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(0xf011) // power
-                            color: Wifi.powered ? Theme.accentText : Theme.text
+                            color: Wifi.powered ? Theme.chipText(Theme.network) : Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
                         MouseArea { anchors.fill: parent; onClicked: Wifi.togglePower() }
@@ -113,17 +116,17 @@ Overlay {
                     readonly property var net: Wifi.networks.find(n => n.path === modelData)
                         ?? ({ path: modelData, name: "", type: "open", connected: false, dbm: -100 })
                     readonly property bool isOpen: root.expanded === modelData
-                    readonly property color fg: net.connected ? Theme.accentText : Theme.text
+                    readonly property color fg: net.connected ? Theme.chipText(Theme.network) : Theme.text
                     width: list.width
                     spacing: 6
 
                     Rectangle {
                         width: parent.width
                         height: 42
-                        radius: Theme.corner(6)
-                        color: row.net.connected ? Theme.accent : hover.containsMouse ? Theme.hover : "transparent"
+                        radius: Theme.corner(8)
+                        color: row.net.connected ? Theme.chipFill(Theme.network) : hover.containsMouse ? Theme.face : "transparent" // face: hover on a panel
                         border.width: row.net.connected || row.isOpen ? Theme.border : 0
-                        border.color: Theme.line
+                        border.color: row.net.connected ? Theme.chipLine(Theme.network) : Theme.line
 
                         MouseArea {
                             id: hover

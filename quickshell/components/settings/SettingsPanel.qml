@@ -50,6 +50,8 @@ Overlay {
         width: Math.min(860, parent.width - 60)
         height: Math.min(560, parent.height - 60)
         offset: Theme.depth(8)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the panel
 
@@ -77,10 +79,10 @@ Overlay {
                     required property int index
                     readonly property bool selected: root.current === index
                     width: nav.width; height: 42
-                    radius: Theme.corner(6)
-                    color: selected ? Theme.accent : area.containsMouse ? Theme.hover : "transparent"
+                    radius: Theme.corner(8)
+                    color: selected ? Theme.chipFill(Theme.selection) : area.containsMouse ? Theme.face : "transparent" // face: hover on a panel
                     border.width: selected ? Theme.border : 0
-                    border.color: Theme.line
+                    border.color: Theme.chipLine(Theme.selection)
                     Row {
                         anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
                         spacing: 12
@@ -89,13 +91,13 @@ Overlay {
                             width: 20
                             horizontalAlignment: Text.AlignHCenter
                             text: String.fromCodePoint(item.modelData.icon)
-                            color: item.selected ? Theme.accentText : Theme.text
+                            color: item.selected ? Theme.chipText(Theme.selection) : Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: item.modelData.title
-                            color: item.selected ? Theme.accentText : Theme.text
+                            color: item.selected ? Theme.chipText(Theme.selection) : Theme.text
                             font.pixelSize: 14; font.weight: Font.Medium
                         }
                     }

@@ -89,14 +89,14 @@ Item {
                     readonly property bool inMonth: day.getMonth() === root.shown.getMonth()
                     readonly property bool isToday: day.toDateString() === root.today.toDateString()
                     width: 40; height: 36
-                    radius: Theme.radius
-                    color: isToday ? Theme.accent : "transparent"
+                    radius: Theme.corner(8)
+                    color: isToday ? Theme.time : "transparent"
                     border.width: isToday ? Theme.border : 0
                     border.color: Theme.line
                     Label {
                         anchors.centerIn: parent
                         text: parent.day.getDate()
-                        color: parent.isToday ? Theme.accentText : parent.inMonth ? Theme.text : Theme.muted
+                        color: parent.isToday ? Theme.textOn(Theme.time) : parent.inMonth ? Theme.text : Theme.muted
                         font.pixelSize: 14; font.weight: parent.inMonth ? Font.Medium : Font.Normal
                     }
                 }

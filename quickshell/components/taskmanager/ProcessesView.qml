@@ -170,9 +170,10 @@ Item {
                 required property string modelData
                 readonly property var p: root.byKey[modelData]
                 readonly property bool chosen: root.selected === modelData
-                readonly property color ink: chosen ? Theme.accentText : Theme.text
+                readonly property color ink: chosen ? Theme.chipText(Theme.selection) : Theme.text
                 width: list.width; height: 28
-                color: chosen ? Theme.accent : area.containsMouse ? Theme.hover : "transparent"
+                color: chosen ? Theme.chipFill(Theme.selection) : area.containsMouse ? Theme.face : "transparent" // face: hover on a panel
+                border.width: chosen ? Theme.border : 0; border.color: Theme.chipLine(Theme.selection)
 
                 Row {
                     x: 12 - Theme.border
@@ -234,7 +235,7 @@ Item {
         Label {
             visible: TaskManager.error !== ""
             text: root.messages[TaskManager.error] ?? root.messages.Failed
-            color: Theme.highlight
+            color: Theme.tint(Theme.danger)
             font.pixelSize: 13; font.weight: Font.Medium
         }
     }
@@ -254,11 +255,12 @@ Item {
         signal picked()
         width: parent.width; height: 32
         radius: Math.max(0, Theme.radius - Theme.border)
-        color: hot ? Theme.accent : hover.containsMouse ? Theme.hover : "transparent"
+        color: hot ? Theme.chipFill(Theme.selection) : hover.containsMouse ? Theme.hover : "transparent"
+        border.width: hot ? Theme.border : 0; border.color: Theme.chipLine(Theme.selection)
         Label {
             anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
             text: entry.label
-            color: entry.hot ? Theme.accentText : Theme.text
+            color: entry.hot ? Theme.chipText(Theme.selection) : Theme.text
             font.pixelSize: 13; font.weight: Font.Medium
         }
         MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; onClicked: entry.picked() }

@@ -74,7 +74,8 @@ Overlay {
                 width: parent.cardWidth
                 height: frame.height + 62 + Theme.depth(8) // padding, label row, shadow
                 offset: Theme.depth(selected ? 8 : 5)
-                fill: selected ? Theme.accent : Theme.face
+                fill: selected ? Theme.chipFill(Theme.selection) : Theme.face
+                line: selected ? Theme.chipLine(Theme.selection) : Theme.line
 
                 Column {
                     x: 12; y: 12
@@ -106,14 +107,14 @@ Overlay {
                             width: frame.width - 28 - wsLabel.width - 8
                             elide: Text.ElideRight
                             text: card.entry?.name ?? card.modelData?.appId ?? ""
-                            color: card.selected ? Theme.accentText : Theme.text
+                            color: card.selected ? Theme.chipText(Theme.selection) : Theme.text
                             font.pixelSize: 14; font.weight: Font.Medium
                         }
                         Label {
                             id: wsLabel
                             anchors.verticalCenter: parent.verticalCenter
                             text: Compositor.place(card.modelData)?.workspace ?? ""
-                            color: card.selected ? Theme.accentText : Theme.muted
+                            color: card.selected ? Theme.chipText(Theme.selection) : Theme.muted
                             font.pixelSize: 12; font.weight: Font.Medium
                         }
                     }

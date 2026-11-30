@@ -9,8 +9,7 @@ TextCard {
     text: Audio.muted ? "MUTE" : Audio.percent + "%"
     // Nerd Font glyphs: speaker off / low / high
     icon: String.fromCodePoint(Audio.muted ? 0xf026 : Audio.percent < 50 ? 0xf027 : 0xf028)
-    fill: Audio.muted ? Theme.text : Theme.face
-    textColor: Audio.muted ? Theme.face : Theme.text
+    tint: Theme.audio
 
     MouseArea {
         anchors.fill: parent

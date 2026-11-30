@@ -27,6 +27,8 @@ Overlay {
         width: 440 + offset
         height: content.implicitHeight + 40 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the card
 
@@ -104,7 +106,7 @@ Overlay {
                 text: root.flow?.supplementaryMessage || (root.flow?.failed ? "Wrong password, try again" : "")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
-                color: root.flow?.supplementaryIsError || root.flow?.failed ? Theme.highlight : Theme.muted
+                color: root.flow?.supplementaryIsError || root.flow?.failed ? Theme.tint(Theme.danger) : Theme.muted
                 font.pixelSize: 13; font.weight: Font.Medium
             }
 

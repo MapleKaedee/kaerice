@@ -73,6 +73,8 @@ Overlay {
         width: 760
         height: col.implicitHeight + 24 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the card
 
@@ -86,6 +88,8 @@ Overlay {
                 width: parent.width
                 height: 50
                 offset: Theme.depth(3)
+                fill: Theme.off
+                radius: Theme.corner(10)
 
                 TextInput {
                     id: search

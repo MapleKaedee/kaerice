@@ -12,9 +12,10 @@ Card {
     signal activated()
 
     readonly property bool critical: notification.urgency === NotificationUrgency.Critical
-    readonly property color fg: critical ? Theme.accentText : Theme.text
+    readonly property color fg: critical ? Theme.chipText(Theme.danger) : Theme.text
     height: content.implicitHeight + 24 + offset
-    fill: critical ? Theme.accent : Theme.face
+    fill: critical ? Theme.chipFill(Theme.danger) : Theme.face
+    line: critical ? Theme.chipLine(Theme.danger) : Theme.line
 
     MouseArea { anchors.fill: parent; onClicked: card.activated() }
 
@@ -29,7 +30,7 @@ Card {
             width: parent.width - (card.closable ? 22 : 0)
             text: card.notification.appName + (card.time ? "  ·  " + card.time : "")
             textFormat: Text.PlainText
-            color: card.critical ? Theme.accentText : Theme.highlight
+            color: card.critical ? card.fg : Theme.highlight
             font.weight: Font.Medium; font.pixelSize: 11
             elide: Text.ElideRight
         }

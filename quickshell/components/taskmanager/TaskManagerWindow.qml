@@ -10,7 +10,7 @@ FloatingWindow {
     title: "Task Manager"
     implicitWidth: 960; implicitHeight: 640
     minimumSize: Qt.size(720, 480)
-    color: Theme.face
+    color: Theme.panel
     onClosed: Ui.taskManager = false // closed by the compositor, not by the key
 
     property int tab: 0

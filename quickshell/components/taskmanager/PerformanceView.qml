@@ -22,12 +22,12 @@ Item {
         const mem = p.mem.total ? 1 - p.mem.available / p.mem.total : null;
         const swap = p.mem.swapTotal ? p.mem.swapTotal - p.mem.swapFree : null;
         const list = [{
-            key: "cpu", title: "CPU", value: State.percent(p.cpu.usage), sub: p.cpu.model ?? "",
+            key: "cpu", title: "CPU", tint: Theme.red, value: State.percent(p.cpu.usage), sub: p.cpu.model ?? "",
             history: h.cpu, max: 1,
             rows: [["Usage", State.percent(p.cpu.usage)], ["Speed", p.cpu.mhz == null ? "—" : (p.cpu.mhz / 1000).toFixed(2) + " GHz"],
                    ["Temperature", temp(p.cpu.temp)]]
         }, {
-            key: "mem", title: "RAM", value: State.percent(mem), sub: "",
+            key: "mem", title: "RAM", tint: Theme.aqua, value: State.percent(mem), sub: "",
             history: h.mem, max: 1,
             rows: [["In use", used(p.mem.total - p.mem.available, p.mem.total)], ["Available", State.bytes(p.mem.available ?? 0)],
                    ["Swap", used(swap, p.mem.swapTotal)]]
@@ -35,7 +35,7 @@ Item {
         for (const d of p.disks) {
             const both = d.read == null ? null : d.read + d.write;
             list.push({
-                key: "disk:" + d.name, title: "Disk", value: State.rate(both), sub: d.name,
+                key: "disk:" + d.name, title: "Disk", tint: Theme.periwinkle, value: State.rate(both), sub: d.name,
                 history: h.disks[d.name] ?? [], max: 0,
                 rows: [["Read", State.rate(d.read)], ["Write", State.rate(d.write)], ["Temperature", temp(d.temp)],
                        ["/ in use", used(p.root?.used, p.root?.total)]]
@@ -43,13 +43,15 @@ Item {
         }
         for (const n of p.nets)
             list.push({
-                key: "net:" + n.name, title: n.wifi ? "Wi-Fi" : "Ethernet", value: n.up ? "↓ " + State.rate(n.rx) : "Down", sub: n.name,
+                key: "net:" + n.name, title: n.wifi ? "Wi-Fi" : "Ethernet", tint: Theme.periwinkle,
+                value: n.up ? "↓ " + State.rate(n.rx) : "Down", sub: n.name,
                 history: h.nets[n.name] ?? [], max: 0,
                 rows: [["Download", State.rate(n.rx)], ["Upload", State.rate(n.tx)], ["Link", n.up ? "Up" : "Down"]]
             });
         for (const g of p.gpus)
             list.push({
-                key: "gpu:" + g.key, title: "GPU " + (vendors[g.vendor] ?? ""), value: g.sleeping ? "Sleeping" : State.percent(g.usage),
+                key: "gpu:" + g.key, title: "GPU " + (vendors[g.vendor] ?? ""), tint: Theme.lime,
+                value: g.sleeping ? "Sleeping" : State.percent(g.usage),
                 sub: g.name ?? g.key, history: h.gpus[g.key] ?? [], max: 1,
                 rows: g.sleeping ? [["State", "Sleeping"]]
                     : [["Usage", State.percent(g.usage)], ["VRAM", used(g.vramUsed, g.vramTotal)], ["Temperature", temp(g.temp)]]
@@ -83,10 +85,11 @@ Item {
                     id: entry
                     required property var modelData
                     readonly property bool chosen: root.shown?.key === modelData.key
-                    readonly property color ink: chosen ? Theme.accentText : Theme.text
+                    readonly property color ink: chosen ? Theme.chipText(Theme.selection) : Theme.text
                     width: parent.width; height: 58
-                    radius: Math.max(0, Theme.radius - Theme.border)
-                    color: chosen ? Theme.accent : area.containsMouse ? Theme.hover : "transparent"
+                    radius: Theme.corner(8)
+                    color: chosen ? Theme.chipFill(Theme.selection) : area.containsMouse ? Theme.face : "transparent" // face: hover on a panel
+                    border.width: chosen ? Theme.border : 0; border.color: Theme.chipLine(Theme.selection)
 
                     Column {
                         anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
@@ -103,7 +106,7 @@ Item {
                             width: parent.width
                             elide: Text.ElideRight
                             text: entry.modelData.value
-                            color: entry.chosen ? Theme.accentText : Theme.muted
+                            color: entry.chosen ? Theme.chipText(Theme.selection) : Theme.muted
                             font.pixelSize: 12; font.weight: Font.Medium
                         }
                     }
@@ -113,7 +116,7 @@ Item {
                         width: 90; height: 36
                         values: entry.modelData.history
                         max: entry.modelData.max
-                        color: entry.chosen ? Theme.accentText : Theme.accent
+                        color: entry.modelData.tint
                     }
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: root.current = entry.modelData.key }
                 }
@@ -144,7 +147,7 @@ Item {
                 Label {
                     id: big
                     text: root.shown?.value ?? ""
-                    color: Theme.highlight
+                    color: Theme.tint(root.shown?.tint ?? Theme.accent)
                     font.pixelSize: 18; font.weight: Font.Medium
                 }
             }
@@ -158,6 +161,7 @@ Item {
                     anchors { fill: parent; margins: Theme.stroke(2) + 2 }
                     values: root.shown?.history ?? []
                     max: root.shown?.max ?? 1
+                    color: root.shown?.tint ?? Theme.accent
                 }
                 Label {
                     anchors { left: parent.left; bottom: parent.bottom; margins: 6 }

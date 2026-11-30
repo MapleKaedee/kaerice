@@ -4,7 +4,7 @@ import QtQuick
 import qs.config
 import qs.services
 
-// User avatar: the AccountsService icon (settings > Users), then ~/.face, else the initial on accent.
+// User avatar: the AccountsService icon (settings > Users), then ~/.face, else the initial on lilac.
 ClippingRectangle {
     id: root
     readonly property string user: Account.user
@@ -14,8 +14,8 @@ ClippingRectangle {
     property int faceIndex: 0
 
     radius: Theme.radius
-    color: Theme.accent
-    border.width: Theme.border; border.color: Theme.line
+    color: Theme.chipFill(Theme.lilac)
+    border.width: Theme.border; border.color: Theme.chipLine(Theme.lilac)
 
     Image {
         id: face
@@ -29,7 +29,7 @@ ClippingRectangle {
         anchors.centerIn: parent
         visible: face.status !== Image.Ready
         text: root.user.charAt(0).toUpperCase()
-        color: Theme.accentText
+        color: Theme.chipText(Theme.lilac)
         font.pixelSize: root.height * 0.45; font.weight: Font.Medium
     }
 }

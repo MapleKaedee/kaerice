@@ -34,6 +34,8 @@ Overlay {
         width: root.cols * 256 + 24 + offset
         height: Math.min(760, parent.height - 80)
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the card
 

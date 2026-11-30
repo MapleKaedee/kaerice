@@ -12,6 +12,7 @@ Singleton {
     readonly property color paper: "#f2f0eb"       // text on ink or on a scrim
     readonly property color scrim: "#991c1c1c"     // dim behind modal overlays
     readonly property color scrimLight: "#661c1c1c"
+    readonly property color marker: "#e8335a"      // screenshot strokes: a pastel is too faint on a picture
 
     // by mode
     readonly property bool dark: Settings.get("theme.dark")
@@ -47,14 +48,16 @@ Singleton {
 
     readonly property color accent: Settings.get("theme.accent")    // active / selected / alert
     readonly property color accentText: textOn(accent)              // text and icons on accent
-    readonly property color highlight: Contrast.pick(face, accent, text) // accent text on a face, unless it is too faint there
+    readonly property color highlight: tint(accent)
     // presets as "#rrggbb" text: the setting stores text, and Choice compares with ===
     readonly property var accents: [pink, lilac, periwinkle, babyBlue, aqua, mint, lime, butter, apricot, red].map(c => String(c))
     function textOn(fill: color): color { return Contrast.pick(fill, paper, ink); }
+    // a color as text on a face, unless it is too faint there (a pastel in light)
+    function tint(c: color): color { return Contrast.pick(face, c, text); }
 
     // an active element: a pastel block in light, a pastel outline and text on a face in dark
     function chipFill(c: color): color { return dark ? face : c; }
-    function chipText(c: color): color { return dark ? c : ink; }
+    function chipText(c: color): color { return dark ? tint(c) : textOn(c); } // a dark own accent stays readable
     function chipLine(c: color): color { return dark ? c : line; }
 
     readonly property string font: "Maple Mono NF"
@@ -68,6 +71,7 @@ Singleton {
     function corner(px) { return Math.round(px * radius / 14); }
     function stroke(px) { return Math.max(1, Math.round(px * border / 2)); }
     function depth(px) { return Math.round(px * shadow / 4); }
+    function pill(h) { return Math.min(h / 2, corner(h)); } // round ends, square at radius 0
     // the same for the bar's cards: written for a height of 38
     readonly property int barSize: Settings.get("bar.size")
     function bar(px) { return Math.round(px * barSize / 38); }

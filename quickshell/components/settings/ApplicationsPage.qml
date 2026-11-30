@@ -151,7 +151,8 @@ Column {
         visible: root.error !== ""
         width: root.width; height: err.implicitHeight + 20 + offset
         offset: Theme.depth(3)
-        fill: Theme.accent
+        fill: Theme.chipFill(Theme.danger)
+        line: Theme.chipLine(Theme.danger)
         Label {
             id: err
             x: 12; y: 10
@@ -159,7 +160,7 @@ Column {
             wrapMode: Text.Wrap
             textFormat: Text.PlainText
             text: root.error
-            color: Theme.accentText
+            color: Theme.chipText(Theme.danger)
             font.pixelSize: 13; font.weight: Font.Medium
         }
     }

@@ -40,6 +40,8 @@ Overlay {
         width: 620
         height: col.implicitHeight + 24 + offset
         offset: Theme.depth(6)
+        fill: Theme.panel
+        radius: Theme.corner(16)
 
         MouseArea { anchors.fill: parent } // swallow clicks inside the card
 
@@ -57,6 +59,8 @@ Overlay {
                     width: parent.width - wipeButton.width - 10
                     height: 50
                     offset: Theme.depth(3)
+                    fill: Theme.off
+                    radius: Theme.corner(10)
 
                     TextInput {
                         id: search
@@ -94,11 +98,12 @@ Overlay {
                     width: root.confirmWipe ? 150 : 50
                     height: 50
                     offset: Theme.depth(3)
-                    fill: root.confirmWipe ? Theme.accent : Theme.face
+                    fill: root.confirmWipe ? Theme.chipFill(Theme.danger) : Theme.face
+                    line: root.confirmWipe ? Theme.chipLine(Theme.danger) : Theme.line
                     Label {
                         anchors.centerIn: parent
                         text: root.confirmWipe ? "Clear all?" : String.fromCodePoint(0xf1f8)
-                        color: root.confirmWipe ? Theme.accentText : Theme.text
+                        color: root.confirmWipe ? Theme.chipText(Theme.danger) : Theme.text
                         font.family: Theme.iconFont
                         font.pixelSize: root.confirmWipe ? 14 : 18
                         font.weight: Font.Medium
@@ -138,13 +143,13 @@ Overlay {
                     required property int index
                     readonly property bool current: ListView.isCurrentItem
                     readonly property bool binary: modelData.text.startsWith("[[ binary data")
-                    readonly property color fg: current ? Theme.accentText : Theme.text
+                    readonly property color fg: current ? Theme.chipText(Theme.selection) : Theme.text
                     width: list.width
                     height: 44
-                    radius: Theme.corner(6)
-                    color: current ? Theme.accent : "transparent"
+                    radius: Theme.corner(8)
+                    color: current ? Theme.chipFill(Theme.selection) : "transparent"
                     border.width: current ? Theme.border : 0
-                    border.color: Theme.line
+                    border.color: Theme.chipLine(Theme.selection)
 
                     MouseArea {
                         anchors.fill: parent

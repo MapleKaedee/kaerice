@@ -2,13 +2,14 @@ import QtQuick
 import qs.config
 import qs.services
 
-// Audio devices (or whatever label() names) to choose from: one row each, the one in use filled.
+// Audio devices (or whatever label() names) to choose from: one row each, the one in use in tint.
 // Tab focuses a row (accent border); Enter, Space or a click picks it.
 Column {
     id: root
     property var nodes: []
     property var current
     property int glyph
+    property color tint: Theme.accent
     property var label: node => Audio.deviceName(node)
     signal picked(var node)
     width: parent?.width ?? 0
@@ -27,8 +28,8 @@ Column {
             required property var modelData
             readonly property bool active: modelData === root.current
             width: root.width; height: 52; offset: Theme.depth(3)
-            fill: active ? Theme.accent : area.containsMouse ? Theme.hover : Theme.face
-            line: activeFocus ? Theme.accent : Theme.line
+            fill: active ? Theme.chipFill(root.tint) : area.containsMouse ? Theme.hover : Theme.face
+            line: activeFocus ? Theme.accent : active ? Theme.chipLine(root.tint) : Theme.line
             activeFocusOnTab: true
             Keys.onReturnPressed: root.picked(modelData)
             Keys.onEnterPressed: root.picked(modelData)
@@ -40,7 +41,7 @@ Column {
                 width: 26
                 horizontalAlignment: Text.AlignHCenter
                 text: String.fromCodePoint(root.glyph)
-                color: row.active ? Theme.accentText : Theme.text
+                color: row.active ? Theme.chipText(root.tint) : Theme.text
                 font.family: Theme.iconFont; font.pixelSize: 17
             }
             Column {
@@ -49,12 +50,12 @@ Column {
                     width: parent.width
                     elide: Text.ElideRight
                     text: root.label(row.modelData)
-                    color: row.active ? Theme.accentText : Theme.text
+                    color: row.active ? Theme.chipText(root.tint) : Theme.text
                     font.pixelSize: 13; font.weight: Font.Medium
                 }
                 Label {
                     text: row.active ? "Active" : "Available"
-                    color: row.active ? Theme.accentText : Theme.muted
+                    color: row.active ? Theme.chipText(root.tint) : Theme.muted
                     font.pixelSize: 11; font.weight: Font.Medium
                 }
             }
