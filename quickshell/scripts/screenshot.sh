@@ -1,17 +1,8 @@
 #!/bin/sh
-# Capture to a temporary file and open it in the kaerice editor, which decides:
-# save to ~/Pictures/Screenshots (+ copy), copy only, or discard.
-# Without a running shell, the capture is saved and copied directly.
+# Capture and annotate in Satty: Enter saves to ~/Pictures/Screenshots and copies, Ctrl+C copies, Esc discards.
 # Usage: screenshot.sh region|screen|window
 mode=${1:-region}
-name="$(date +%Y-%m-%d_%H-%M-%S).png"
-tmp="${XDG_RUNTIME_DIR:-/tmp}/kaerice-screenshot"
-mkdir -p "$tmp"
-ipc() { qs -c kaerice ipc call screenshot "$@" 2>/dev/null; }
-
-# an open editor would be in the shot: it steps aside, and comes back unless a new shot replaces it
-ipc hide
-trap 'ipc unhide' EXIT
+dir="$HOME/Pictures/Screenshots"
 
 case $mode in
     region) geom=$(slurp) || exit 0 ;; # Esc in slurp: no screenshot
@@ -22,9 +13,9 @@ case $mode in
     *) geom= ;;
 esac
 
-if [ -n "$geom" ]; then grim -g "$geom" "$tmp/$name"; else grim "$tmp/$name"; fi || exit 1
-
-ipc edit "$tmp/$name" && exit 0
-
-dir="$HOME/Pictures/Screenshots"
-mkdir -p "$dir" && mv "$tmp/$name" "$dir/$name" && wl-copy --type image/png < "$dir/$name"
+mkdir -p "$dir"
+# --copy-command: Satty's own clipboard is gone once it exits. --floating-hack: Mango tiles it otherwise.
+# Enter saves before it copies: the early exit after a copy skips every action after it.
+if [ -n "$geom" ]; then grim -g "$geom" -; else grim -; fi |
+    satty -f - --resize --floating-hack --output-filename "$dir/$(date +%Y-%m-%d_%H-%M-%S).png" --copy-command wl-copy \
+        --actions-on-enter save-to-file,save-to-clipboard,exit --actions-on-escape exit --early-exit copy

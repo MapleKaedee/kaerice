@@ -87,12 +87,6 @@ Scope {
     IpcHandler {
         target: "screenshot"
         function take(mode: string): void { Screenshot.take(mode); } // region | screen | window
-        function edit(path: string): void { Screenshot.edit(path); }
-        function save(): void { Screenshot.finishRequested(true); }
-        function copy(): void { Screenshot.finishRequested(false); }
-        function discard(): void { if (Screenshot.editing) Screenshot.discard(); }
-        function hide(): void { Screenshot.hidden = true; }
-        function unhide(): void { Screenshot.hidden = false; } // not "show": `qs ipc call x show` runs `qs ipc show`
     }
 
     IpcHandler {

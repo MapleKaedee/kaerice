@@ -41,10 +41,10 @@ Needs:
 - `upower`: battery
 - `polkit`: the password dialog
 - `accountsservice`: name and avatar
-- `libnotify`: battery and screenshot notices (`notify-send`)
+- `libnotify`: battery notices (`notify-send`)
 - `cava`: the audio visualizer
 - `cliphist`, `wl-clipboard`: clipboard history
-- `grim`, `slurp`: screenshots
+- `grim`, `slurp`, `satty`: screenshots
 - `kitty`: the terminal of the keybinds and of the password change
 - `zenity`: file pickers (avatar, cursor)
 - `curl`: Wallhaven
@@ -86,7 +86,7 @@ Restart the shell: `pkill -9 -x "qs|quickshell"; env MALLOC_CONF=narenas:1 qs -c
 | `SUPER+ALT+L` | Lock screen |
 | `ALT+Tab` / `ALT+SHIFT+Tab` | Window switcher; release `ALT` to switch |
 | `SUPER+Tab` | Overview of every window |
-| `Print` / `CTRL+Print` / `ALT+Print` | Screenshot region / screen / window into the editor |
+| `Print` / `CTRL+Print` / `ALT+Print` | Screenshot region / screen / window into Satty |
 | Volume, brightness, media, Caps/Num Lock | OSD and player control (`CTRL`+volume = player volume) |
 
 A very quick `ALT+Tab` can leave the switcher open: tap `ALT` or press `Enter`.

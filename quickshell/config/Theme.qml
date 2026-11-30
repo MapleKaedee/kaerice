@@ -8,11 +8,10 @@ import "Contrast.js" as Contrast
 // Design tokens for kaerice (flat pastel): palette, fonts, card shape. The user's choices come from settings (Theme page).
 Singleton {
     // fixed, the same in both modes
-    readonly property color ink: "#1c1c1c"         // behind wallpapers and previews, drawn on screenshots
+    readonly property color ink: "#1c1c1c"         // behind wallpapers and previews
     readonly property color paper: "#f2f0eb"       // text on ink or on a scrim
     readonly property color scrim: "#991c1c1c"     // dim behind modal overlays
     readonly property color scrimLight: "#661c1c1c"
-    readonly property color marker: "#e8335a"      // screenshot strokes: a pastel is too faint on a picture
 
     // by mode
     readonly property bool dark: Settings.get("theme.dark")
