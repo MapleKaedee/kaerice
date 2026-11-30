@@ -7,6 +7,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "wallpaper-picker"
+    panel: panel
     color: Theme.scrim
     visible: Ui.wallpaperPicker
     focusItem: local

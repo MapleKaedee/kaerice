@@ -115,16 +115,17 @@ Overlay {
         property bool active
         signal clicked()
         width: 46; height: 42; offset: Theme.depth(3)
-        fill: active ? Theme.chipFill(Theme.accent) : Theme.face
-        line: active ? Theme.chipLine(Theme.accent) : Theme.line
-        opacity: enabled ? 1 : 0.4
+        fill: !enabled ? Theme.off : active ? Theme.chipFill(Theme.accent) : Theme.face
+        line: enabled && active ? Theme.chipLine(Theme.accent) : Theme.line
+        hovered: btnArea.containsMouse
+        pressed: btnArea.pressed
         Label {
             anchors.centerIn: parent
             text: String.fromCodePoint(btn.glyph)
-            color: btn.active ? Theme.chipText(Theme.accent) : Theme.text
+            color: !btn.enabled ? Theme.muted : btn.active ? Theme.chipText(Theme.accent) : Theme.text
             font.family: Theme.iconFont; font.pixelSize: 18
         }
-        MouseArea { anchors.fill: parent; onClicked: btn.clicked() }
+        MouseArea { id: btnArea; anchors.fill: parent; hoverEnabled: true; onClicked: btn.clicked() }
     }
 
     component Swatch: Rectangle {

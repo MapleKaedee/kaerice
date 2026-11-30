@@ -11,6 +11,8 @@ TextCard {
     icon: String.fromCodePoint(Network.kind === "eth" ? 0xf0200 : Network.online ? 0xf1eb : 0xf05aa)
     tint: Theme.network
     textColor: unavailable ? Theme.muted : Theme.chipText(tint)
+    hovered: area.containsMouse
+    pressed: area.pressed
 
-    MouseArea { anchors.fill: parent; onClicked: Ui.wifi = !Ui.wifi }
+    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: Ui.wifi = !Ui.wifi }
 }

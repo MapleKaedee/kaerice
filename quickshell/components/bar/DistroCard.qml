@@ -10,6 +10,8 @@ Card {
     radius: Theme.pill(height - offset)
     fill: Theme.chipFill(Theme.accent)
     line: Theme.chipLine(Theme.accent)
+    hovered: area.containsMouse
+    pressed: area.pressed
 
     Label {
         anchors.centerIn: parent
@@ -18,5 +20,5 @@ Card {
         font.family: Theme.iconFont; font.pixelSize: Theme.bar(19)
     }
 
-    MouseArea { anchors.fill: parent; onClicked: Ui.controlCenter = !Ui.controlCenter }
+    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: Ui.controlCenter = !Ui.controlCenter }
 }

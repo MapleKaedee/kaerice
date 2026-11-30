@@ -8,6 +8,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "dashboard"
+    panel: columns
     color: Theme.scrimLight
     visible: Ui.dashboard
     onDismissed: Ui.dashboard = false

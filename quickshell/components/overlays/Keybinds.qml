@@ -11,6 +11,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "keybinds"
+    panel: panel
     color: Theme.scrimLight
     visible: Ui.keybinds
     focusItem: search
@@ -68,6 +69,7 @@ Overlay {
     }
 
     Card {
+        id: panel
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * 0.1
         width: 760

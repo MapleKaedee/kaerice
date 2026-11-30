@@ -12,6 +12,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "switcher"
+    panel: panel
     color: overview ? Theme.scrim : Theme.scrimLight
 
     readonly property bool overview: Switcher.mode === "overview"
@@ -57,6 +58,7 @@ Overlay {
     }
 
     Flow {
+        id: panel
         readonly property int cardWidth: root.grid.width
         anchors.centerIn: parent
         width: Math.min(root.grid.cols * (cardWidth + spacing) - spacing, parent.width - 160)

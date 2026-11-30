@@ -6,10 +6,12 @@ import qs.components.base
 // Notification history panel (at the bar): do-not-disturb, clear all, newest first.
 Overlay {
     name: "notifications"
+    panel: panel
     visible: Ui.notifications
     onDismissed: Ui.notifications = false
 
     Card {
+        id: panel
         x: BarLayout.panelX("notifications", width, parent.width)
         y: BarLayout.panelY(height, parent.height)
         width: 400
@@ -46,24 +48,28 @@ Overlay {
                         width: 38; height: 36; offset: Theme.depth(3)
                         fill: Notifs.dnd ? Theme.chipFill(Theme.accent) : Theme.face
             line: Notifs.dnd ? Theme.chipLine(Theme.accent) : Theme.line
+                        hovered: dndArea.containsMouse
+                        pressed: dndArea.pressed
                         Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(Notifs.dnd ? 0xf1f6 : 0xf0f3) // bell-slash / bell
                             color: Notifs.dnd ? Theme.chipText(Theme.accent) : Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
-                        MouseArea { anchors.fill: parent; onClicked: Notifs.dnd = !Notifs.dnd }
+                        MouseArea { id: dndArea; anchors.fill: parent; hoverEnabled: true; onClicked: Notifs.dnd = !Notifs.dnd }
                     }
                     Card {
                         visible: Notifs.count > 0
                         width: 38; height: 36; offset: Theme.depth(3)
+                        hovered: clearArea.containsMouse
+                        pressed: clearArea.pressed
                         Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(0xf1f8) // trash
                             color: Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
-                        MouseArea { anchors.fill: parent; onClicked: Notifs.clearAll() }
+                        MouseArea { id: clearArea; anchors.fill: parent; hoverEnabled: true; onClicked: Notifs.clearAll() }
                     }
                 }
             }

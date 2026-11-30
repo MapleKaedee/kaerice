@@ -20,6 +20,7 @@ Overlay {
     function bars(dbm) { return dbm >= -55 ? 4 : dbm >= -67 ? 3 : dbm >= -75 ? 2 : 1; }
 
     name: "wifi"
+    panel: panel
     visible: Ui.wifi
     onDismissed: Ui.wifi = false
     onVisibleChanged: {
@@ -30,6 +31,7 @@ Overlay {
     }
 
     Card {
+        id: panel
         x: BarLayout.panelX("network", width, parent.width)
         y: BarLayout.panelY(height, parent.height)
         width: 380
@@ -65,26 +67,30 @@ Overlay {
                     Card {
                         visible: Wifi.powered
                         width: 38; height: 36; offset: Theme.depth(3)
+                        hovered: scanArea.containsMouse
+                        pressed: scanArea.pressed
                         Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(0xf021) // refresh
                             color: Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
-                        MouseArea { anchors.fill: parent; onClicked: Wifi.scan() }
+                        MouseArea { id: scanArea; anchors.fill: parent; hoverEnabled: true; onClicked: Wifi.scan() }
                     }
                     Card {
                         visible: Wifi.device !== ""
                         width: 38; height: 36; offset: Theme.depth(3)
                         fill: Wifi.powered ? Theme.chipFill(Theme.network) : Theme.face
                         line: Wifi.powered ? Theme.chipLine(Theme.network) : Theme.line
+                        hovered: powerArea.containsMouse
+                        pressed: powerArea.pressed
                         Label {
                             anchors.centerIn: parent
                             text: String.fromCodePoint(0xf011) // power
                             color: Wifi.powered ? Theme.chipText(Theme.network) : Theme.text
                             font.family: Theme.iconFont; font.pixelSize: 16
                         }
-                        MouseArea { anchors.fill: parent; onClicked: Wifi.togglePower() }
+                        MouseArea { id: powerArea; anchors.fill: parent; hoverEnabled: true; onClicked: Wifi.togglePower() }
                     }
                 }
             }

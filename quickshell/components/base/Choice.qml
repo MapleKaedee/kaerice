@@ -2,7 +2,7 @@ import QtQuick
 import qs.config
 
 // Pick one of a few values: a row of cells, the current one filled. An option with a color is a swatch, checked when current.
-// Tab focuses it (accent border), Left/Right change it, a click picks.
+// Tab focuses it (ring), Left/Right change it, a click picks.
 Card {
     id: root
     property var options: [{ value: false, label: "Off" }, { value: true, label: "On" }]
@@ -10,7 +10,6 @@ Card {
     signal picked(var value)
     width: row.width + 2 * Theme.border + offset; height: 38; offset: Theme.depth(3)
     radius: Theme.pill(height - offset)
-    line: activeFocus ? Theme.accent : Theme.line
     activeFocusOnTab: true
 
     function move(delta) {
@@ -34,6 +33,7 @@ Card {
                 width: Math.max(46, label.implicitWidth + 24); height: row.height
                 radius: Theme.pill(height)
                 color: modelData.color ?? (selected ? Theme.accent : area.containsMouse ? Theme.hover : "transparent")
+                Behavior on color { ColorAnimation { duration: Theme.quick; easing.type: Easing.OutCubic } }
                 Label {
                     id: label
                     anchors.centerIn: parent

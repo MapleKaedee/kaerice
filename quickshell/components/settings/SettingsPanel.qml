@@ -9,6 +9,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "settings"
+    panel: panel
     exclusionMode: ExclusionMode.Normal // leaves the bar's space free
     visible: Ui.settings
     focusItem: panel
@@ -132,10 +133,13 @@ Overlay {
                 onClicked: root.dismissed()
             }
 
-            Flickable {
+            Flickable { // reaches past the page by Theme.ring, so it does not clip a focus ring at the edge
                 id: flick
-                anchors { left: parent.left; leftMargin: 22; right: parent.right; rightMargin: 22; top: title.bottom; topMargin: 10; bottom: parent.bottom; bottomMargin: 16 }
-                contentHeight: page.implicitHeight
+                anchors {
+                    left: parent.left; leftMargin: 22 - Theme.ring; right: parent.right; rightMargin: 22 - Theme.ring
+                    top: title.bottom; topMargin: 10 - Theme.ring; bottom: parent.bottom; bottomMargin: 16 - Theme.ring
+                }
+                contentHeight: page.implicitHeight + 2 * Theme.ring
                 boundsBehavior: Flickable.StopAtBounds
                 clip: true
 
@@ -145,12 +149,13 @@ Overlay {
                     let p = focused;
                     while (p && p !== page) p = p.parent;
                     if (!p) return;
-                    const top = focused.mapToItem(page, 0, 0).y - 8, bottom = top + focused.height + 16;
+                    const top = focused.mapToItem(contentItem, 0, 0).y - 8, bottom = top + focused.height + 16;
                     contentY = Math.max(0, Math.min(top, Math.max(contentY, bottom - height)));
                 }
                 Loader {
                     id: page
-                    width: flick.width
+                    x: Theme.ring; y: Theme.ring
+                    width: flick.width - 2 * Theme.ring
                     active: root.visible
                     sourceComponent: root.pages[root.current].page
                 }

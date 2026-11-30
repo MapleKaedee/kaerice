@@ -3,7 +3,7 @@ import qs.config
 import qs.services
 
 // Audio devices (or whatever label() names) to choose from: one row each, the one in use in tint.
-// Tab focuses a row (accent border); Enter, Space or a click picks it.
+// Tab focuses a row (ring); Enter, Space or a click picks it.
 Column {
     id: root
     property var nodes: []
@@ -28,8 +28,10 @@ Column {
             required property var modelData
             readonly property bool active: modelData === root.current
             width: root.width; height: 52; offset: Theme.depth(3)
-            fill: active ? Theme.chipFill(root.tint) : area.containsMouse ? Theme.hover : Theme.face
-            line: activeFocus ? Theme.accent : active ? Theme.chipLine(root.tint) : Theme.line
+            fill: active ? Theme.chipFill(root.tint) : Theme.face
+            line: active ? Theme.chipLine(root.tint) : Theme.line
+            hovered: area.containsMouse
+            pressed: area.pressed
             activeFocusOnTab: true
             Keys.onReturnPressed: root.picked(modelData)
             Keys.onEnterPressed: root.picked(modelData)

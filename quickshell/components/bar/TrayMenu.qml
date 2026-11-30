@@ -11,6 +11,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "tray-menu"
+    panel: panel
     property SystemTrayItem item: null // whose menu is open; null = closed (also when its app exits)
     property real iconX: 0
     property var path: []              // submenus entered, outermost first
@@ -40,6 +41,7 @@ Overlay {
     QsMenuOpener { id: sub; menu: root.path[root.path.length - 1] ?? null }
 
     Card {
+        id: panel
         x: Math.max(14, Math.min(root.iconX, parent.width - width - 14))
         y: BarLayout.panelY(height, parent.height)
         width: 280

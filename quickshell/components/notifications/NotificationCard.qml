@@ -16,8 +16,10 @@ Card {
     height: content.implicitHeight + 24 + offset
     fill: critical ? Theme.chipFill(Theme.danger) : Theme.face
     line: critical ? Theme.chipLine(Theme.danger) : Theme.line
+    hovered: area.containsMouse
+    pressed: area.pressed
 
-    MouseArea { anchors.fill: parent; onClicked: card.activated() }
+    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: card.activated() }
 
     // PlainText: apps send markup unasked, and rich text fetches <img> URLs, telling the sender we saw it
     Column {

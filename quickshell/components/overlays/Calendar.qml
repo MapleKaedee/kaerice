@@ -8,11 +8,13 @@ import qs.components.base
 Overlay {
     id: root
     name: "calendar"
+    panel: panel
     visible: Ui.calendar
     onDismissed: Ui.calendar = false
     onVisibleChanged: if (visible) cal.reset()
 
     Card {
+        id: panel
         x: BarLayout.panelX("clock", width, parent.width)
         y: BarLayout.panelY(height, parent.height)
         width: cal.implicitWidth + 24 + offset

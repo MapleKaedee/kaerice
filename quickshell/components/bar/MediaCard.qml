@@ -14,8 +14,10 @@ Card {
     fill: Theme.chipFill(tint)
     line: Theme.chipLine(tint)
     property int maxTextWidth: 260 // title width limit, set by the bar to fit the free space
+    hovered: area.containsMouse
+    pressed: area.pressed
 
-    MouseArea { anchors.fill: parent; onClicked: Ui.dashboard = !Ui.dashboard }
+    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: Ui.dashboard = !Ui.dashboard }
 
     Row {
         id: row

@@ -47,6 +47,7 @@ Overlay {
     }
 
     name: "power"
+    panel: panel
     color: Theme.scrim
     visible: Ui.power
     focusItem: keys
@@ -70,6 +71,7 @@ Overlay {
     }
 
     Column {
+        id: panel
         anchors.centerIn: parent
         spacing: 30
 
@@ -90,6 +92,8 @@ Overlay {
                     offset: Theme.depth(selected ? 8 : 5)
                     fill: selected ? Theme.chipFill(Theme.danger) : Theme.face
                     line: selected ? Theme.chipLine(Theme.danger) : Theme.line
+                    hovered: btnArea.containsMouse
+                    scale: btnArea.pressed ? 0.95 : 1 // not pressed: its off color would hide the hold progress in dark mode
 
                     Rectangle { // hold progress, filling up from the bottom
                         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Theme.border }
@@ -119,6 +123,7 @@ Overlay {
                     }
 
                     MouseArea {
+                        id: btnArea
                         anchors.fill: parent
                         hoverEnabled: true
                         onEntered: root.current = btn.index

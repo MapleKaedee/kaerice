@@ -80,14 +80,14 @@ Card {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 34; height: 34
                     radius: Theme.pill(height)
-                    color: Theme.accent
+                    id: play
+                    color: enabled ? Theme.accent : Theme.off
                     border.width: Theme.border; border.color: Theme.line
                     enabled: root.player?.canTogglePlaying ?? false
-                    opacity: enabled ? 1 : 0.4
                     Label {
                         anchors.centerIn: parent
                         text: String.fromCodePoint(Media.playing ? 0xf04c : 0xf04b)
-                        color: Theme.textOn(Theme.accent)
+                        color: play.enabled ? Theme.textOn(Theme.accent) : Theme.muted
                         font.family: Theme.iconFont; font.pixelSize: 15
                     }
                     MouseArea { anchors.fill: parent; onClicked: Media.togglePlaying() }

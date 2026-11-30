@@ -116,7 +116,7 @@ Column {
         spacing: 12
         Card {
             width: root.width - addButton.width - 12; height: 38; offset: Theme.depth(3)
-            line: field.activeFocus ? Theme.accent : Theme.line
+            focused: field.activeFocus
             TextInput {
                 id: field
                 font.family: Theme.font
@@ -182,8 +182,8 @@ Column {
                 Card { // Tab focuses it; Enter, Space or a click opens the list below
                     id: box
                     width: 280; height: 44; offset: Theme.depth(3)
-                    fill: boxArea.containsMouse ? Theme.hover : Theme.face
-                    line: activeFocus ? Theme.accent : Theme.line
+                    hovered: boxArea.containsMouse
+                    pressed: boxArea.pressed
                     activeFocusOnTab: true
                     function toggle() { root.open = group.open ? "" : group.modelData.label; }
                     Keys.onReturnPressed: toggle()

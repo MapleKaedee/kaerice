@@ -22,6 +22,7 @@ Overlay {
     }
 
     name: "clipboard"
+    panel: panel
     color: Theme.scrimLight
     visible: Ui.clipboard
     focusItem: search
@@ -35,6 +36,7 @@ Overlay {
     }
 
     Card {
+        id: panel
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * 0.15
         width: 620
@@ -100,6 +102,8 @@ Overlay {
                     offset: Theme.depth(3)
                     fill: root.confirmWipe ? Theme.chipFill(Theme.danger) : Theme.face
                     line: root.confirmWipe ? Theme.chipLine(Theme.danger) : Theme.line
+                    hovered: wipeArea.containsMouse
+                    pressed: wipeArea.pressed
                     Label {
                         anchors.centerIn: parent
                         text: root.confirmWipe ? "Clear all?" : String.fromCodePoint(0xf1f8)
@@ -109,7 +113,9 @@ Overlay {
                         font.weight: Font.Medium
                     }
                     MouseArea {
+                        id: wipeArea
                         anchors.fill: parent
+                        hoverEnabled: true
                         onClicked: {
                             if (!root.confirmWipe) { root.confirmWipe = true; return; }
                             root.confirmWipe = false;

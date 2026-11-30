@@ -13,6 +13,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "control-center"
+    panel: panel
     visible: Ui.controlCenter
     onDismissed: Ui.controlCenter = false
     onVisibleChanged: if (!visible) openDevices = ""
@@ -36,13 +37,15 @@ Overlay {
         radius: Theme.corner(10)
         fill: danger ? Theme.chipFill(Theme.danger) : Theme.face
         line: danger ? Theme.chipLine(Theme.danger) : Theme.line
+        hovered: sqArea.containsMouse
+        pressed: sqArea.pressed
         Label {
             anchors.centerIn: parent
             text: String.fromCodePoint(sq.glyph)
             color: sq.danger ? Theme.chipText(Theme.danger) : Theme.text
             font.family: Theme.iconFont; font.pixelSize: 18
         }
-        MouseArea { anchors.fill: parent; onClicked: sq.clicked() }
+        MouseArea { id: sqArea; anchors.fill: parent; hoverEnabled: true; onClicked: sq.clicked() }
     }
 
     // icon box + title + subtitle; the icon box takes the tint while active, off while not, face on an info tile.
@@ -61,7 +64,9 @@ Overlay {
         signal iconClicked()
         width: (root.panelWidth - 28 - root.gap) / 2; height: 60; offset: Theme.depth(3)
         radius: Theme.corner(10)
-        MouseArea { anchors.fill: parent; onClicked: tile.clicked() } // first: below the icon's
+        hovered: tileArea.containsMouse
+        pressed: tileArea.pressed
+        MouseArea { id: tileArea; anchors.fill: parent; hoverEnabled: true; onClicked: tile.clicked() } // first: below the icon's
         Row {
             anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
             spacing: 12
@@ -111,6 +116,8 @@ Overlay {
         radius: Theme.corner(10)
         fill: action ? Theme.face : active ? Theme.chipFill(Theme.accent) : Theme.off
         line: active ? Theme.chipLine(Theme.accent) : Theme.line
+        hovered: togArea.containsMouse
+        pressed: togArea.pressed
         Column {
             anchors.centerIn: parent
             spacing: 4
@@ -127,7 +134,7 @@ Overlay {
                 font.pixelSize: 11; font.weight: Font.Medium
             }
         }
-        MouseArea { anchors.fill: parent; onClicked: tog.clicked() }
+        MouseArea { id: togArea; anchors.fill: parent; hoverEnabled: true; onClicked: tog.clicked() }
     }
 
     // slider row: glyph (clickable), bar, percent
@@ -168,6 +175,7 @@ Overlay {
     }
 
     Card {
+        id: panel
         x: BarLayout.panelX("control", width, parent.width)
         y: BarLayout.panelY(height, parent.height)
         width: root.panelWidth + offset
@@ -392,6 +400,7 @@ Overlay {
                 Tile {
                     glyph: 0xf0a0 // hard drive
                     info: true
+                    hovered: false; pressed: false // nothing to click
                     title: "/"
                     subtitle: SysStats.diskTotalGb
                         ? SysStats.diskUsedGb.toFixed(0) + " / " + SysStats.diskTotalGb.toFixed(0) + " GB (" + Math.round(SysStats.disk * 100) + "%)"

@@ -60,6 +60,15 @@ Singleton {
     function chipText(c: color): color { return dark ? tint(c) : textOn(c); } // a dark own accent stays readable
     function chipLine(c: color): color { return dark ? c : line; }
 
+    // hover and press on a fill: Qt.darker would turn the dark-mode face darker still, so a neutral face uses tokens
+    function hoverOf(c: color): color { return Qt.colorEqual(c, face) ? hover : Qt.darker(c, 1.06); }
+    function pressOf(c: color): color { return Qt.colorEqual(c, face) ? off : Qt.darker(c, 1.10); }
+
+    // motion, in ms
+    readonly property int quick: 120    // hover and color changes
+    readonly property int snap: 180     // press, toggles
+    readonly property int appear: 220   // an overlay panel opening
+
     readonly property string font: "Maple Mono NF"
     readonly property string iconFont: "Maple Mono NF" // kept apart from font: a text font the user picks may lack the Nerd Font glyphs
     readonly property string emojiFont: "Noto Color Emoji"
@@ -72,6 +81,7 @@ Singleton {
     function stroke(px) { return Math.max(1, Math.round(px * border / 2)); }
     function depth(px) { return Math.round(px * shadow / 4); }
     function pill(h) { return Math.min(h / 2, corner(h)); } // round ends, square at radius 0
+    readonly property int ring: stroke(2) + 3 // how far the keyboard focus ring reaches outside a control
     // the same for the bar's cards: written for a height of 38
     readonly property int barSize: Settings.get("bar.size")
     function bar(px) { return Math.round(px * barSize / 38); }

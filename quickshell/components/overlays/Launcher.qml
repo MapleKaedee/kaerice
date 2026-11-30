@@ -30,6 +30,7 @@ Overlay {
     }
 
     name: "launcher"
+    panel: panel
     color: Theme.scrimLight
     visible: Ui.launcher
     focusItem: search
@@ -41,6 +42,7 @@ Overlay {
     }
 
     Card {
+        id: panel
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * 0.2
         width: 560

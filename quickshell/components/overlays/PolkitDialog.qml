@@ -17,12 +17,14 @@ Overlay {
     }
 
     name: "polkit"
+    panel: panel
     color: Theme.scrim
     visible: Polkit.agent.isActive
     focusItem: input
     onDismissed: flow?.cancelAuthenticationRequest()
 
     Card {
+        id: panel
         anchors.centerIn: parent
         width: 440 + offset
         height: content.implicitHeight + 40 + offset

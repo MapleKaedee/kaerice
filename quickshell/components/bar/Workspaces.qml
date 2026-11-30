@@ -29,6 +29,7 @@ Card {
                 width: Math.max(Theme.bar(22), name.implicitWidth + Theme.bar(10)); height: Theme.bar(22)
                 radius: Theme.corner(8)
                 color: modelData.active ? (Theme.dark ? Theme.accent : Theme.face) : area.containsMouse ? Theme.off : "transparent"
+                Behavior on color { ColorAnimation { duration: Theme.quick; easing.type: Easing.OutCubic } }
                 border.width: modelData.active && !Theme.dark ? Theme.stroke(2) : 0; border.color: Theme.line
                 Label {
                     id: name

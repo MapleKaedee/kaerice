@@ -6,6 +6,8 @@ import qs.components.base
 TextCard {
     icon: String.fromCodePoint(Notifs.dnd ? 0xf1f6 : 0xf0f3)
     text: "" + Notifs.count
+    hovered: area.containsMouse
+    pressed: area.pressed
 
-    MouseArea { anchors.fill: parent; onClicked: Ui.notifications = !Ui.notifications }
+    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: Ui.notifications = !Ui.notifications }
 }

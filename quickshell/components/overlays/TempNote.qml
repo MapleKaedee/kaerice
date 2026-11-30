@@ -8,6 +8,7 @@ import qs.components.base
 Overlay {
     id: root
     name: "note"
+    panel: panel
     color: Theme.scrimLight
     visible: Ui.note
     focusItem: edit
@@ -22,6 +23,7 @@ Overlay {
     Timer { id: clearArm; interval: 2000 } // running = Clear was clicked once
 
     Card {
+        id: panel
         anchors.centerIn: parent
         width: 680
         height: 500

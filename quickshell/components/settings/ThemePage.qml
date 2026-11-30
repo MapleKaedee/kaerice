@@ -80,7 +80,7 @@ Column {
         hint: "Six hex digits. Text on the accent turns light or dark by itself."
         Card {
             width: 130; height: 38; offset: Theme.depth(3)
-            line: hex.activeFocus ? Theme.accent : Theme.line
+            focused: hex.activeFocus
             TextInput {
                 id: hex
                 font.family: Theme.font
@@ -151,8 +151,8 @@ Column {
         property bool open: false
         visible: Cursor.state !== null
         width: parent.width; height: 44; offset: Theme.depth(3)
-        fill: cursorArea.containsMouse ? Theme.hover : Theme.face
-        line: activeFocus ? Theme.accent : Theme.line
+        hovered: cursorArea.containsMouse
+        pressed: cursorArea.pressed
         activeFocusOnTab: true
         Keys.onReturnPressed: open = !open
         Keys.onEnterPressed: open = !open

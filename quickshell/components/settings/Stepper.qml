@@ -3,7 +3,7 @@ import qs.config
 import qs.components.base
 
 // Step through a list of numbers: - value +. A value outside the list shows as it is and steps to its neighbours.
-// Tab focuses it (accent border), Left/Right step.
+// Tab focuses it (ring), Left/Right step.
 Card {
     id: root
     property var values: [] // ascending
@@ -13,7 +13,6 @@ Card {
     readonly property var lower: values.filter(v => v < value).pop()
     readonly property var higher: values.find(v => v > value)
     width: 180; height: 38; offset: Theme.depth(3)
-    line: activeFocus ? Theme.accent : Theme.line
     activeFocusOnTab: true
 
     function pick(v) { if (v !== undefined) picked(v); }

@@ -41,7 +41,7 @@ Item {
         signal edited()
         signal accepted()
         height: 44; offset: Theme.depth(3)
-        line: input.activeFocus ? Theme.accent : Theme.line
+        focused: input.activeFocus
         TextInput {
             id: input
             font.family: Theme.font

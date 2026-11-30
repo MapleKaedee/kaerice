@@ -9,7 +9,9 @@ TextCard {
     text: Qt.formatDateTime(clock.date, "d MMM yyyy  ·  HH:mm")
     icon: String.fromCodePoint(0xf017) // Nerd Font clock
     tint: Theme.time
+    hovered: area.containsMouse
+    pressed: area.pressed
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
-    MouseArea { anchors.fill: parent; onClicked: Ui.calendar = !Ui.calendar }
+    MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: Ui.calendar = !Ui.calendar }
 }
